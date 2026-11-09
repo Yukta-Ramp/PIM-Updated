@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clane PIM mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. DS tokens that exist today (clane-client/src/ds/tokens.css).
+      Values verbatim. The PIM adds nothing here.
+   ===================================================================== */
+.cl-ds {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --navy-950: #070e1c; --navy-900: #0a1224; --navy-850: #0c1a35; --navy-800: #122b57; --navy-700: #1c3563;
+  --ink: #14233d;
+  --text-primary: #14233d; --text-secondary: #5a6b86; --text-tertiary: #8a9bb8; --text-faint: #9aa9c2;
+  --text-on-dark: #f7f9fc; --text-dark-secondary: #a9b6ce; --text-dark-mono: #c7d2e6; --text-dark-tertiary: #8a9bb8; --text-dark-faint: #7e8fac; --text-dark-dim: #6e7f9c;
+  --border-dark-1: rgba(222,230,242,.08); --border-dark-2: rgba(222,230,242,.12); --border-dark-3: rgba(222,230,242,.18);
+  --surface-dark-raised: rgba(255,255,255,.04);
+
+  --bg-page: #f7f9fc; --bg-app: #f4f6fa; --bg-well: #f2f5fa; --surface-card: #ffffff; --surface-overlay: rgba(255,255,255,.92);
+  --border-subtle: #edf1f8; --border-default: #e4eaf3; --border-mid: #dee6f2; --border-strong: #c9d4e5;
+
+  --blue-500: #3e7bfa; --blue-600: #2f63d3; --blue-on-dark: var(--blue-600); --blue-tint: #eef3fe; --blue-tint-border: #dce7fd;
+  --green-600: #1a8f6a; --green-tint: #eaf6f1; --amber-500: #f5a623; --amber-tint: #fdf6e7; --red-500: #e5484d; --red-tint: #fdecea;
+  --orange-500: #ff6a3d; --cta: var(--orange-500); --cta-text: var(--navy-900); --link: var(--blue-500);
+
+  --radius-chip: 6px; --radius-btn: 8px; --radius-btn-lg: 10px; --radius-input: 8px; --radius-card: 12px; --radius-panel: 12px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(10,18,36,.04); --shadow-pop: 0 18px 40px -16px rgba(10,18,36,.36);
+  --focus-ring: 0 0 0 3px rgba(62,123,250,.18); --ease-ui: 200ms cubic-bezier(.22,.61,.36,1); --tracking-eyebrow: .12em;
+
+  --text-body: 14.5px; --text-ui: 14px; --text-small: 13px; --text-eyebrow: 11px; --text-meta: 11.5px; --text-microlabel: 10px;
+  --text-h3: 18px; --text-title: 24px; --weight-heading: 400;
+
+  /* ===================================================================
+     2. NEW tokens. Defaults equal what the primitives hard-code today,
+        so adding them changes nothing in the other builds.
+     =================================================================== */
+  --text-label: 10.5px; --text-caption: 12px; --text-data: 12.5px; --text-table: 13px; --text-control: 13.5px;
+  --leading-ui: 1.3; --leading-body: 1.5;
+  --control-h-sm: 28px; --control-h: 32px; --control-h-lg: 40px;
+  --field-h: 40px; --field-h-sm: 32px; --field-pad-x: 12px; --field-pad-x-sm: 10px; --field-gap: 7px; --label-w: 160px;
+  --cell-pad-y: 10px; --cell-pad-x: 14px; --menu-pad: 9px 10px; --menu-pad-dense: 6px 8px;
+  --nav-row-h: 36px; --sidebar-w: 240px; --rail-w: 66px; --gutter: 28px;
+  --topbar-h: 60px;        /* Vault PageHeader / search bar */
+  --status-h: 28px;        /* Vault StatusBar */
+  --list-row-h: 44px;      /* Vault folder / record row */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+  --border-w: 1px;
+  --dirty: var(--blue-500); --required: var(--red-500); --surface-sheet: var(--surface-card); --surface-hover: var(--bg-well);
+  --status-ok: var(--green-600); --status-warn: var(--amber-500); --status-bad: var(--red-500); --status-info: var(--blue-500); --status-off: var(--text-faint);
+
+  color: var(--text-primary); font-family: var(--font-body);
+}
+
+/* DS dark block as it exists today (wired to html[data-mode]). The toggle in the sidebar flips it. */
+html[data-mode="dark"] .cl-ds {
+  color-scheme: dark;
+  --bg-page: #0a1224; --bg-app: #070e1c; --surface-card: #101b31; --ink: #f7f9fc; --surface-overlay: rgba(16,27,49,.92);
+  --text-primary: #f7f9fc; --text-secondary: #a9b6ce; --text-tertiary: #8a9bb8; --text-faint: #6e7f9c;
+  --border-subtle: rgba(222,230,242,.07); --border-default: rgba(222,230,242,.11); --border-mid: rgba(222,230,242,.16); --border-strong: rgba(222,230,242,.24);
+  --blue-tint: rgba(62,123,250,.15); --blue-tint-border: rgba(62,123,250,.34); --blue-on-dark: #9dbbff;
+  --green-tint: rgba(26,143,106,.16); --amber-tint: rgba(245,166,35,.14); --red-tint: rgba(229,72,77,.14);
+  --bg-well: #16233c; --cta-text: #0a1224;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4); --shadow-pop: 0 18px 40px -16px rgba(0,0,0,.7); --focus-ring: 0 0 0 3px rgba(62,123,250,.32);
+}
+
+/* ===================================================================
+   3. NEW scope: the Vault-style dark sidebar. The DS Sidebar reads only
+      tokens, so re-pointing them on its root is the whole "dark" variant
+      (Sidebar tone="dark" just adds this class). Stays navy in both modes.
+   =================================================================== */
+.cl-ds .cl-sidebar--dark {
+  --bg-page: var(--navy-900); --surface-card: var(--navy-900);
+  --text-primary: var(--text-on-dark); --text-secondary: var(--text-dark-secondary); --text-tertiary: var(--text-dark-tertiary); --text-faint: var(--text-dark-dim);
+  --bg-well: var(--surface-dark-raised); --surface-hover: rgba(255,255,255,.04); --blue-tint: rgba(255,255,255,.06); --blue-on-dark: var(--text-on-dark);
+  --border-default: var(--border-dark-2); --border-subtle: var(--border-dark-1); --border-mid: var(--border-dark-2); --border-strong: var(--border-dark-3);
+  --focus-ring: 0 0 0 2px rgba(62,123,250,.5);
+}
+html[data-mode="dark"] .cl-ds .cl-sidebar--dark { --bg-page: var(--navy-950); --surface-card: var(--navy-950); }
+
+/* ===================================================================
+   4. Density. The PIM root is <div class="cl-ds cl-ds--compact">.
+      Only this block differs between "Default" and "Compact".
+   =================================================================== */
+.cl-ds.cl-ds--compact {
+  --text-body: 13px; --text-ui: 13px; --text-small: 12.5px; --text-control: 13px; --text-caption: 11.5px;
+  --text-h3: 14px; --text-title: 18px; --weight-heading: 600;
+  --control-h-sm: 26px; --control-h: 28px; --control-h-lg: 36px;
+  --field-h: 28px; --field-h-sm: 26px; --field-pad-x: 8px; --field-pad-x-sm: 8px; --field-gap: 4px; --label-w: 150px;
+  --cell-pad-y: 7px; --cell-pad-x: 10px; --menu-pad: 6px 8px; --menu-pad-dense: 5px 8px;
+  --nav-row-h: 32px; --gutter: 20px; --topbar-h: 48px; --status-h: 24px; --list-row-h: 36px;
+  --radius-btn: 6px; --radius-input: 6px; --radius-card: 10px; --radius-panel: 10px;
+}
+
+/* =====================================================================
+   5. Primitives — written only from the tokens above. No literal sizes.
+   ===================================================================== */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg-app, #f4f6fa); font-family: 'IBM Plex Sans', sans-serif; }
+.cl-ds { font-size: var(--text-body); line-height: var(--leading-ui); }
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-secondary); }
+.faint { color: var(--text-faint); }
+.tiny { font-size: var(--text-caption); }
+.ey { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-tertiary); }
+a { color: var(--link); text-decoration: none; }
+svg { width: 1em; height: 1em; flex: none; }
+button { font: inherit; color: inherit; }
+
+/* --- app frame: sidebar + main, nothing across the top --- */
+.app { display: flex; height: 100vh; min-height: 640px; background: var(--bg-app); overflow: hidden; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; background: var(--bg-app); }
+.scroll { flex: 1; min-height: 0; overflow: auto; }
+.view { display: none; flex: 1; min-height: 0; }
+body[data-view="products"] #products, body[data-view="record"] #record, body[data-view="lists"] #lists, body[data-view="list"] #list, body[data-view="tree"] #tree { display: flex; flex-direction: column; }
+
+/* --- sidebar (DS Sidebar, tone="dark") --- */
+.side { position: relative; width: var(--sidebar-w); flex: none; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-secondary); font-size: var(--text-control); }
+.side .top { flex: 1; min-height: 0; overflow: auto; padding: var(--space-4) var(--space-3) var(--space-3); display: flex; flex-direction: column; }
+.side .brand { display: flex; align-items: center; gap: var(--space-2); height: var(--control-h-lg); padding: 0 var(--space-1); color: var(--text-primary); font-family: var(--font-display); font-weight: 600; font-size: calc(var(--text-h3) + 4px); letter-spacing: -.02em; }
+.side .brand .mark { width: 1.3em; height: 1.3em; display: grid; place-items: center; border-radius: var(--radius-chip); background: var(--orange-500); color: var(--navy-900); }
+.side .brand .prod { color: var(--text-secondary); font-weight: 600; }
+.side .org { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-2); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-btn-lg); background: var(--bg-well); text-align: left; cursor: pointer; width: 100%; }
+.side .org:hover { border-color: var(--border-strong); }
+.side .org .tile { width: var(--control-h); height: var(--control-h); display: grid; place-items: center; border-radius: var(--radius-chip); background: var(--navy-700); color: var(--text-primary); font-family: var(--font-display); font-weight: 600; font-size: var(--text-small); }
+.side .org .n { flex: 1; min-width: 0; }
+.side .org .n b { display: block; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .org .n span { display: block; font-family: var(--font-mono); font-size: var(--text-label); color: var(--text-tertiary); }
+.side .cta { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; height: var(--control-h-lg); margin: var(--space-4) 0; border: 0; border-radius: var(--radius-btn-lg); background: var(--cta); color: var(--cta-text); font-weight: 600; font-size: var(--text-ui); cursor: pointer; box-shadow: var(--shadow-card); }
+.side .cta:hover { filter: brightness(.95); }
+.side .nav { display: flex; flex-direction: column; gap: 1px; }
+.side .nav .ey { padding: var(--space-3) var(--space-3) var(--space-1); color: var(--text-faint); }
+.side .row { position: relative; display: flex; align-items: center; gap: var(--space-3); width: 100%; height: var(--nav-row-h); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-btn); background: transparent; color: var(--text-secondary); text-align: left; cursor: pointer; white-space: nowrap; transition: background var(--ease-ui), color var(--ease-ui); }
+.side .row svg { width: 1.2em; height: 1.2em; color: var(--text-tertiary); }
+.side .row:hover { background: var(--surface-hover); color: var(--text-primary); }
+.side .row[aria-current] { background: var(--blue-tint); color: var(--text-primary); font-weight: 500; }
+.side .row[aria-current] svg { color: var(--blue-500); }
+.side .row[aria-current]::before { content: ''; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: var(--blue-500); }
+.side .row .c { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-eyebrow); font-variant-numeric: tabular-nums; padding: 1px calc(var(--space-2) - 2px); border-radius: var(--radius-chip); background: var(--bg-well); color: var(--text-tertiary); }
+.side .row[aria-current] .c { background: rgba(255,255,255,.08); color: var(--text-dark-mono); }
+.side .row .c.z { background: transparent; color: var(--text-faint); }
+.side .row .c.amber { background: color-mix(in srgb, var(--amber-500) 20%, transparent); color: var(--amber-500); }
+.side .row .c.bad { background: color-mix(in srgb, var(--red-500) 22%, transparent); color: #ff9a9d; }
+.side .foot { flex: none; border-top: var(--border-w) solid var(--border-subtle); padding: var(--space-2) var(--space-3) var(--space-3); }
+.side .user { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-btn-lg); background: transparent; text-align: left; cursor: pointer; color: var(--text-primary); }
+.side .user:hover { background: var(--surface-hover); }
+.side .user .av { width: var(--control-h); height: var(--control-h); border-radius: 50%; display: grid; place-items: center; background: rgba(62,123,250,.2); box-shadow: inset 0 0 0 1px var(--border-default); font-family: var(--font-display); font-weight: 600; font-size: var(--text-small); }
+.side .user .n { flex: 1; min-width: 0; }
+.side .user .n b { display: block; font-weight: 500; font-size: var(--text-control); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .user .n span { display: block; font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); }
+.side .by { display: block; padding: var(--space-1) var(--space-2) 0; font-family: var(--font-mono); font-size: var(--text-microlabel); letter-spacing: .04em; color: var(--text-faint); }
+.side .collapse { position: absolute; top: calc(var(--space-6) + 2px); right: calc(var(--space-3) * -1); z-index: 3; width: var(--space-6); height: var(--space-6); display: grid; place-items: center; border-radius: 50%; border: var(--border-w) solid var(--border-default); background: var(--bg-page); color: var(--text-tertiary); cursor: pointer; box-shadow: var(--shadow-card); }
+.side .collapse:hover { color: var(--text-primary); }
+/* mockup-only controls, parked in the sidebar so no bar sits across the top */
+.side .mock { margin-top: auto; padding: var(--space-3) 0 0; display: grid; gap: var(--space-1); }
+.side .mock .ey { padding: 0 var(--space-3) var(--space-1); }
+.side .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-btn); border: var(--border-w) solid var(--border-default); background: var(--bg-well); }
+.side .seg button { flex: 1; height: calc(var(--control-h-sm) - 6px); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-tertiary); font-size: var(--text-caption); cursor: pointer; }
+.side .seg button[aria-pressed="true"] { background: var(--surface-dark-raised); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-default); }
+
+/* --- top search bar (Vault: the only thing across the top of the content) --- */
+.topbar { flex: none; display: flex; align-items: center; gap: var(--space-3); height: var(--topbar-h); padding: 0 var(--gutter); background: var(--surface-overlay); border-bottom: var(--border-w) solid var(--border-default); backdrop-filter: blur(8px); }
+.topbar .search { position: relative; width: 100%; max-width: 520px; }
+.topbar .search .input { padding-right: calc(var(--field-pad-x) + 2.4em); }
+.topbar kbd { position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); padding: 0 calc(var(--space-2) - 2px); border: var(--border-w) solid var(--border-default); border-radius: 5px; background: var(--bg-app); }
+
+/* --- page header (Vault PageHeader: back, h1, mono sub, actions) --- */
+.pagehead { flex: none; display: flex; align-items: center; gap: var(--space-3); height: var(--topbar-h); padding: 0 var(--gutter); background: var(--surface-overlay); border-bottom: var(--border-w) solid var(--border-default); backdrop-filter: blur(8px); }
+.pagehead h1 { margin: 0; flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-title); font-weight: var(--weight-heading); letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pagehead .sub { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+.pagehead .sep { width: var(--border-w); height: var(--control-h-sm); background: var(--border-default); }
+
+/* --- page head: title + one-line sub, filters right-aligned (Vault list head) --- */
+.head { flex: none; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--gutter) var(--space-3); }
+.head .t { flex: 1; min-width: 0; }
+.head h1 { margin: 0; font-family: var(--font-display); font-size: calc(var(--text-title) + 2px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head p { margin: 2px 0 0; font-size: var(--text-caption); color: var(--text-secondary); }
+.head .acts { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.fsel { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h); padding: 0 var(--space-3); border: var(--border-w) solid var(--border-mid); border-radius: var(--radius-btn); background: var(--surface-card); color: var(--text-primary); font-size: var(--text-small); cursor: pointer; box-shadow: var(--shadow-card); white-space: nowrap; }
+.fsel svg { color: var(--text-tertiary); }
+.fsel .chev { margin-left: var(--space-1); color: var(--text-tertiary); }
+.fsel.on { border-color: color-mix(in srgb, var(--blue-500) 50%, transparent); background: var(--blue-tint); }
+.vt { display: inline-flex; align-items: center; gap: 2px; height: var(--control-h); padding: 3px; border: var(--border-w) solid var(--border-default); border-radius: var(--radius-btn); background: var(--bg-well); }
+.vt button { width: calc(var(--control-h) - 4px); height: 100%; display: grid; place-items: center; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.vt button[aria-pressed="true"] { background: var(--surface-card); color: var(--text-primary); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--border-default); }
+.icobtn { width: var(--control-h); height: var(--control-h); display: grid; place-items: center; border: var(--border-w) solid var(--border-default); border-radius: var(--radius-btn); background: var(--surface-card); color: var(--text-secondary); cursor: pointer; box-shadow: var(--shadow-card); }
+
+/* --- the one white panel (Vault ListCard) --- */
+.panel { margin: 0 var(--gutter) var(--gutter); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-card); box-shadow: var(--shadow-card); overflow: hidden; }
+.panel > :last-child { margin-bottom: -1px; }
+#products .scroll, #lists .scroll { padding-top: 0; }
+
+/* grouped rows: folder rows (expandable) and inset record rows */
+.frow { position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: var(--list-row-h); padding: 0 var(--space-2) 0 var(--space-3); border-bottom: var(--border-w) solid var(--border-default); cursor: pointer; transition: background var(--ease-ui); }
+.frow:hover { background: var(--bg-app); }
+.frow.cur { background: var(--bg-app); }
+.frow.cur::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue-500); }
+.frow .ch { width: 1.2em; display: grid; place-items: center; color: var(--text-tertiary); transition: transform var(--ease-ui); }
+.frow .fi { color: var(--blue-500); width: 1.35em; height: 1.35em; }
+.frow .nm { flex: 1; min-width: 0; font-size: var(--text-control); font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frow .cnt { font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-secondary); font-variant-numeric: tabular-nums; min-width: 1.2em; text-align: right; }
+.frow .cnt.z { color: var(--text-faint); }
+.frow .more { width: var(--control-h-sm); height: var(--control-h-sm); display: grid; place-items: center; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-secondary); opacity: 0; cursor: pointer; }
+.frow:hover .more { opacity: 1; }
+.grp2 > .kids { display: none; }
+.grp2.open > .kids { display: block; }
+.grp2.open > .frow .ch { transform: rotate(90deg); }
+.frow, .rrow { --d: 0; padding-left: calc(var(--space-3) + var(--space-6) * var(--d)); }
+.rrow { position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: var(--list-row-h); padding-right: var(--space-2); border-bottom: var(--border-w) solid var(--border-subtle); cursor: pointer; transition: background var(--ease-ui); }
+.kids > .rrow::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--space-3) + var(--space-6) * var(--d) - var(--space-3)); width: var(--border-w); background: var(--border-default); }
+.rrow:hover { background: var(--bg-app); }
+.rrow.sel { background: var(--blue-tint); }
+.rrow.sel::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue-500); }
+.rrow .tile { width: calc(var(--control-h-sm) - 4px); height: calc(var(--control-h-sm) - 4px); display: grid; place-items: center; border-radius: var(--radius-chip); background: var(--bg-well); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-default); font-family: var(--font-mono); font-size: var(--text-microlabel); }
+.rrow .tile.o { background: var(--orange-500); color: #fff; box-shadow: none; }
+.rrow .tile.g { background: var(--green-600); color: #fff; box-shadow: none; }
+.rrow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--space-1) 0; }
+.rrow .tx b { font-weight: 500; font-size: var(--text-control); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rrow .tx span { font-size: var(--text-caption); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rrow .meta { display: flex; align-items: center; gap: var(--space-3); flex: none; font-size: var(--text-caption); color: var(--text-secondary); }
+.rrow .meta .mono { color: var(--text-tertiary); }
+.rrow .acts { display: inline-flex; gap: var(--space-1); opacity: 0; }
+.rrow:hover .acts, .rrow:focus-within .acts, .rrow.show .acts { opacity: 1; }
+.av { display: inline-grid; place-items: center; width: calc(var(--control-h-sm) - 6px); height: calc(var(--control-h-sm) - 6px); border-radius: 50%; background: var(--blue-tint); color: var(--blue-on-dark); font-family: var(--font-display); font-weight: 600; font-size: var(--text-microlabel); box-shadow: 0 0 0 2px var(--surface-card); }
+.avs { display: inline-flex; }
+.avs .av + .av { margin-left: -6px; }
+.avs .av.v { background: var(--amber-tint); color: var(--amber-500); }
+.avs .av.p { background: #f1ecfb; color: #7b5bd6; }
+
+/* list modes: folders vs flat table, one toggle */
+body[data-list="flat"] #products .folders, body[data-list="folders"] #products .flat { display: none; }
+
+/* --- status footer (Vault StatusBar) --- */
+.status { flex: none; display: flex; align-items: center; gap: var(--space-4); height: var(--status-h); padding: 0 var(--gutter); border-top: var(--border-w) solid var(--border-default); background: var(--surface-card); font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-secondary); }
+.status .grow { flex: 1; }
+
+/* --- buttons --- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--space-2) - 2px); height: var(--control-h); padding: 0 var(--space-3); font: 500 var(--text-control)/1 var(--font-body); border-radius: var(--radius-btn); border: var(--border-w) solid transparent; cursor: pointer; white-space: nowrap; color: var(--text-secondary); background: transparent; transition: background var(--ease-ui), border-color var(--ease-ui); }
+.btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+.btn.p { background: var(--blue-500); border-color: var(--blue-500); color: #fff; box-shadow: var(--shadow-card); }
+.btn.p:hover { background: var(--blue-600); }
+.btn.s { border-color: var(--border-mid); color: var(--text-primary); background: var(--surface-card); box-shadow: var(--shadow-card); }
+.btn.s:hover { border-color: var(--border-strong); background: var(--bg-app); }
+.btn.d { color: var(--red-500); }
+.btn.sm { height: var(--control-h-sm); padding: 0 var(--space-2); font-size: var(--text-small); }
+.btn.icon { width: var(--control-h); padding: 0; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn .kbd { font-family: var(--font-mono); font-size: var(--text-microlabel); color: inherit; opacity: .6; border: var(--border-w) solid currentColor; border-radius: 3px; padding: 0 3px; }
+.code { font-family: var(--font-mono); font-size: var(--text-data); color: var(--text-secondary); background: var(--bg-well); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-chip); padding: 0 calc(var(--space-2) - 2px); line-height: calc(var(--control-h-sm) - 6px); white-space: nowrap; }
+
+/* --- fields --- */
+.input { display: flex; align-items: center; gap: var(--space-2); width: 100%; height: var(--field-h); padding: 0 var(--field-pad-x); font: var(--text-body)/1 var(--font-body); color: var(--ink); background: var(--surface-sheet); border: var(--border-w) solid var(--border-mid); border-radius: var(--radius-input); outline: none; transition: border-color var(--ease-ui), box-shadow var(--ease-ui); }
+.input:hover { border-color: var(--border-strong); }
+.input:focus, .input.focus { border-color: var(--blue-500); box-shadow: var(--focus-ring); }
+.input.sm { height: var(--field-h-sm); padding: 0 var(--field-pad-x-sm); font-size: var(--text-small); }
+.input.bad { border-color: var(--red-500); }
+.input::placeholder { color: var(--text-faint); }
+.input.search { padding-left: calc(var(--field-pad-x) + 1.6em); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 1.1em; background-position: var(--field-pad-x) center; }
+textarea.input { height: auto; min-height: calc(var(--field-h) * 3); padding: calc(var(--field-pad-x) - 2px) var(--field-pad-x); line-height: var(--leading-body); resize: vertical; font-family: var(--font-body); }
+select.input { appearance: none; padding-right: calc(var(--field-pad-x) + 1.4em); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6b86' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 1em; background-position: right var(--field-pad-x) center; }
+.dot { display: inline-flex; align-items: center; gap: calc(var(--space-2) - 2px); white-space: nowrap; }
+.dot::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: var(--status-off); }
+.dot.ok::before { background: var(--status-ok); }
+.dot.warn::before { background: var(--status-warn); }
+.dot.bad::before { background: var(--status-bad); }
+.dot.info::before { background: var(--status-info); }
+.toggle { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--field-h); font-size: var(--text-body); color: var(--ink); }
+.toggle i { width: 2.4em; height: 1.35em; border-radius: var(--radius-pill); background: var(--border-strong); position: relative; }
+.toggle i::after { content: ''; position: absolute; top: .15em; left: .15em; width: 1.05em; height: 1.05em; border-radius: 50%; background: #fff; }
+.toggle.on i { background: var(--blue-500); }
+.toggle.on i::after { left: auto; right: .15em; }
+
+/* --- flat table (inside the panel) --- */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-table); background: var(--surface-sheet); }
+.tbl th { position: sticky; top: 0; z-index: 1; text-align: left; padding: var(--cell-pad-y) var(--cell-pad-x); font: 500 var(--text-label)/1 var(--font-mono); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-tertiary); background: var(--bg-page); border-bottom: var(--border-w) solid var(--border-default); white-space: nowrap; }
+.tbl th.r, .tbl td.r { text-align: right; }
+.tbl td { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-subtle); color: var(--text-secondary); white-space: nowrap; line-height: var(--leading-ui); }
+.tbl td.k { font-family: var(--font-mono); font-size: var(--text-data); color: var(--ink); }
+.tbl td.t { color: var(--ink); font-weight: 500; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
+.tbl tr:hover td { background: var(--bg-app); cursor: pointer; }
+
+/* --- stage bar --- */
+.stage { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--gutter); background: var(--surface-card); border-bottom: var(--border-w) solid var(--border-default); flex: none; }
+.stage ol { display: flex; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; gap: 2px; }
+.stage li { flex: 1; min-width: 0; height: var(--control-h-sm); display: flex; align-items: center; justify-content: center; gap: calc(var(--space-2) - 2px); padding: 0 var(--space-4); font-size: var(--text-small); color: var(--text-tertiary); background: var(--bg-well); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+.stage li:first-child { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); border-radius: var(--radius-chip) 0 0 var(--radius-chip); }
+.stage li.done { background: var(--ink); color: var(--surface-card); }
+.stage li.now { background: var(--blue-tint); color: var(--blue-on-dark); font-weight: 600; }
+.stage .rev { font-family: var(--font-mono); font-size: var(--text-data); color: var(--text-tertiary); white-space: nowrap; }
+
+/* --- record body: one panel holding the section index + the sheet --- */
+#record .scroll { padding: var(--space-4) 0 0; }
+.record { display: grid; grid-template-columns: 168px minmax(0, 1fr); margin: 0 var(--gutter) var(--gutter); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-card); box-shadow: var(--shadow-card); }
+.index { position: sticky; top: 0; align-self: start; padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3); border-right: var(--border-w) solid var(--border-default); }
+.index a { display: flex; align-items: center; gap: var(--space-2); height: calc(var(--nav-row-h) - 4px); padding: 0 var(--space-2); border-radius: var(--radius-chip); color: var(--text-secondary); font-size: var(--text-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.index a:hover { background: var(--surface-hover); color: var(--text-primary); }
+.index a[aria-current] { color: var(--text-primary); font-weight: 600; background: var(--bg-app); box-shadow: inset 3px 0 0 var(--blue-500); border-radius: 0 var(--radius-chip) var(--radius-chip) 0; }
+.index a .n { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-label); color: var(--status-bad); }
+.index .ey { padding: 0 var(--space-2) var(--space-2); }
+.sheet { min-width: 0; }
+.grp { padding: 0 var(--gutter) var(--space-4); }
+.grp + .grp { border-top: var(--border-w) solid var(--border-default); }
+.grp h2 { display: flex; align-items: baseline; gap: var(--space-2); margin: 0; padding: var(--space-4) 0 var(--space-2); font-size: var(--text-h3); font-weight: 600; color: var(--ink); }
+.grp h2 .sub { font-size: var(--text-caption); font-weight: 400; color: var(--text-tertiary); font-family: var(--font-mono); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+.fr { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); column-gap: var(--space-3); align-items: start; padding: 2px 0 2px var(--space-2); margin-left: calc(var(--space-2) * -1); border-radius: var(--radius-chip); }
+.fr.span { grid-column: 1 / -1; }
+.fr.span .v { max-width: 760px; }
+.fr label { font-size: var(--text-small); color: var(--text-secondary); line-height: var(--field-h); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fr label .req { color: var(--required); }
+.fr .v { min-width: 0; }
+.fr .read { display: block; min-height: var(--field-h); padding: calc((var(--field-h) - var(--text-body) * var(--leading-body)) / 2) 0; font-size: var(--text-body); line-height: var(--leading-body); color: var(--ink); overflow-wrap: anywhere; }
+.fr .read.e { color: var(--text-faint); }
+.fr .read.lnk { color: var(--blue-on-dark); }
+.fr .read p { margin: 0 0 var(--space-2); }
+.fr .read p:last-child { margin: 0; }
+.fr .hint { font-size: var(--text-caption); color: var(--text-tertiary); margin: 2px 0 var(--space-1); }
+.fr .err { font-size: var(--text-caption); color: var(--red-500); margin: 2px 0 var(--space-1); }
+.fr.dirty { box-shadow: inset 2px 0 0 var(--dirty); }
+#record .fr:hover { background: var(--surface-hover); }
+#record[data-mode="read"] .edit, #record[data-mode="read"] .if-edit { display: none !important; }
+#record[data-mode="edit"] .read, #record[data-mode="edit"] .if-read { display: none !important; }
+.fr .edit { position: relative; }
+.inline { display: flex; gap: var(--space-2); }
+
+/* --- lookup --- */
+.lookup { position: relative; }
+.lookup .input { padding-right: calc(var(--field-pad-x) + 1.6em); }
+.lookup .x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: calc(var(--field-h) - 8px); height: calc(var(--field-h) - 8px); display: grid; place-items: center; border: 0; background: none; color: var(--text-tertiary); cursor: pointer; border-radius: var(--radius-chip); }
+.lookup .x:hover { background: var(--surface-hover); color: var(--ink); }
+.menu { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; width: max(100%, 320px); background: var(--surface-sheet); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop); padding: var(--space-1); }
+.menu .ey { padding: var(--space-2) var(--space-2) var(--space-1); }
+.mi { display: flex; align-items: center; gap: var(--space-3); padding: var(--menu-pad-dense); border-radius: var(--radius-chip); cursor: pointer; font-size: var(--text-control); color: var(--ink); white-space: nowrap; overflow: hidden; }
+.mi:hover, .mi.on { background: var(--surface-hover); }
+.mi .d { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-meta); color: var(--text-faint); }
+.mi b { font-weight: 600; }
+.menu .mf { display: flex; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-1); border-top: var(--border-w) solid var(--border-subtle); margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--text-label); color: var(--text-faint); }
+.menu .mf .grow { flex: 1; }
+
+/* --- checks drawer (overlay, like Vault's record panel) --- */
+.drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 360px; background: var(--surface-card); border-left: var(--border-w) solid var(--border-default); box-shadow: var(--shadow-pop); z-index: 30; display: none; flex-direction: column; }
+#record[data-drawer="open"] .drawer { display: flex; }
+.drawer header { display: flex; align-items: center; gap: var(--space-2); height: var(--topbar-h); padding: 0 var(--space-4); border-bottom: var(--border-w) solid var(--border-default); font-weight: 600; font-family: var(--font-display); letter-spacing: -.01em; }
+.drawer header .grow { flex: 1; }
+.drawer .body { padding: var(--space-3) var(--space-4); overflow: auto; font-size: var(--text-small); }
+.drawer .issue { display: flex; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: var(--border-w) solid var(--border-subtle); color: var(--text-secondary); cursor: pointer; }
+.drawer .issue:hover { color: var(--ink); }
+.drawer .issue .dot::before { margin-top: .35em; }
+.drawer h4 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-small); color: var(--ink); }
+.meter { display: grid; grid-template-columns: 44px 1fr 36px; gap: var(--space-2); align-items: center; margin-bottom: var(--space-1); }
+.meter .bar2 { height: 4px; background: var(--bg-well); border-radius: var(--radius-pill); overflow: hidden; }
+.meter .bar2 i { display: block; height: 100%; background: var(--status-ok); }
+.meter .bar2 i.w { background: var(--status-warn); }
+.meter .bar2 i.b { background: var(--status-bad); }
+.ai-card { border: var(--border-w) solid var(--border-default); border-radius: var(--radius-card); padding: var(--space-3); margin-bottom: var(--space-2); }
+.ai-card .t { font-weight: 600; color: var(--ink); margin-bottom: var(--space-1); }
+.ai-card .r { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-1) var(--space-2); font-size: var(--text-caption); color: var(--text-secondary); margin-bottom: var(--space-2); }
+.ai-card .r b { font-weight: 500; color: var(--text-tertiary); font-family: var(--font-mono); font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--tracking-eyebrow); }
+
+/* --- category tree: grouped folders panel + selected-node pane --- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; flex: 1; min-height: 0; }
+.split .scroll { padding-top: var(--space-4); }
+.pane { border-left: var(--border-w) solid var(--border-default); background: var(--surface-card); padding: var(--space-4) var(--space-5); overflow: auto; }
+.pane h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-h3); font-weight: 600; letter-spacing: -.01em; }
+.pane .crumb { font-size: var(--text-caption); color: var(--text-tertiary); margin: 2px 0 var(--space-4); }
+.pane .fr { grid-template-columns: 96px minmax(0, 1fr); }
+.pane .row { display: flex; gap: var(--space-2); justify-content: flex-end; padding: var(--space-3) 0 var(--space-4); border-bottom: var(--border-w) solid var(--border-default); margin-bottom: var(--space-3); }
+.pane .ey { display: block; margin-bottom: var(--space-2); }
+
+@media (max-width: 980px) { .record { grid-template-columns: 1fr; } .index { display: none; } .grid { grid-template-columns: 1fr; } .split { grid-template-columns: 1fr; } .pane { display: none; } .side { display: none; } }
+</style>
+</head>
+<body data-view="products" data-list="folders">
+
+<div class="cl-ds cl-ds--compact app" id="root">
+
+  <!-- ============ SIDEBAR (DS Sidebar tone="dark") ============ -->
+  <nav class="side cl-sidebar--dark" aria-label="Sections">
+    <button class="collapse" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar · Ctrl+B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m11 7-5 5 5 5M18 7l-5 5 5 5"/></svg></button>
+    <div class="top">
+      <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.4V12m0 0-5.2 4m5.2-4 5.2 4"/></svg></span>CLANE <span class="prod">PIM</span></div>
+
+      <button class="org" aria-label="Switch company: Zeus Packaging (UK)"><span class="tile">Z</span><span class="n"><b>Zeus Packaging (UK)</b><span>Owner · 3 companies</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button>
+
+      <button class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New product</button>
+
+      <div class="nav" id="nav">
+        <button class="row" data-v="products" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Products<span class="c">10,819</span></button>
+        <button class="row" data-v="products" data-saved="draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m12.5 7.5 4 4"/></svg>Drafts<span class="c">4</span></button>
+        <button class="row" data-v="products" data-saved="submitted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Submitted<span class="c">3</span></button>
+        <button class="row" data-v="products" data-saved="attention"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.3 4.3 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 4.3a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></svg>Needs attention<span class="c amber">14</span></button>
+        <button class="row" data-v="products" data-saved="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M12 11v7m0 0-3-3m3 3 3-3"/></svg>Import<span class="c z">0</span></button>
+        <span class="ey">Master data</span>
+        <button class="row" data-v="lists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Lists<span class="c">41</span></button>
+        <button class="row" data-v="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="14" y="17" width="7" height="4" rx="1"/><path d="M6.5 8v11h7.5M6.5 12.5H14"/></svg>Category tree<span class="c">1,312</span></button>
+        <button class="row" data-v="lists" data-saved="families"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Families<span class="c">12</span></button>
+        <button class="row" data-v="lists" data-saved="channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Channels<span class="c">3</span></button>
+      </div>
+
+      <div class="mock" aria-label="Mockup controls">
+        <span class="ey">Mockup · density</span>
+        <span class="seg" id="densw"><button data-d="compact" aria-pressed="true">Compact (PIM)</button><button data-d="default">Default</button></span>
+        <span class="ey">Mockup · theme</span>
+        <span class="seg" id="themesw"><button data-t="light" aria-pressed="true">Light</button><button data-t="dark">Dark</button></span>
+        <span class="ey">Mockup · record</span>
+        <span class="seg" id="modesw"><button data-m="read" aria-pressed="true">Read</button><button data-m="edit">Edit + lookup</button></span>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="user" aria-label="Account menu: Barbara Concannon"><span class="av">BC</span><span class="n"><b>Barbara Concannon</b><span>barbara.c@zeus.ie</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--text-tertiary)"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button>
+      <span class="by">by Clane AI Labs</span>
+    </div>
+  </nav>
+
+  <div class="main">
+
+    <!-- ============ PRODUCTS ============ -->
+    <section class="view" id="products" aria-label="Products">
+      <div class="topbar"><div class="search"><input class="input sm search" aria-label="Search products" placeholder="Search 10,819 products"><kbd>/</kbd></div></div>
+      <div class="head">
+        <div class="t"><h1 id="products-h1">Products</h1><p id="products-sub">Zeus Packaging (UK) · Online Store · en-US · grouped by Division › Class group.</p></div>
+        <div class="acts">
+          <button class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>All stages<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="fsel on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Buyer · Barbara C.<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>Updated<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <span class="vt" id="listsw" role="group" aria-label="View">
+            <button data-l="folders" aria-pressed="true" title="Grouped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h5l2 2h11v12H3z"/></svg></button>
+            <button data-l="flat" title="Flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          </span>
+          <button class="icobtn" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+        </div>
+      </div>
+      <div class="scroll">
+        <!-- grouped: Division › Class group › products (Vault folders) -->
+        <div class="panel folders">
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Agri</span><span class="avs"><span class="av">MD</span></span><span class="cnt">330</span><button class="more" aria-label="Options">⋯</button></div></div>
+          <div class="grp2 open"><div class="frow cur"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Retail</span><span class="avs"><span class="av">BC</span><span class="av v">AJ</span><span class="av p">SW</span></span><span class="cnt">6,730</span><button class="more" aria-label="Options">⋯</button></div>
+            <div class="kids">
+              <div class="grp2 open"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Catering equipment</span><span class="cnt">412</span><button class="more" aria-label="Options">⋯</button></div>
+                <div class="kids">
+                  <div class="rrow sel" style="--d:2" data-open="record"><span class="tile">35</span><span class="tx"><b>Steel dispenser with legs, 50cm</b><span>35STD50 · Dispensers · Polpack</span></span><span class="meta"><span class="dot">Draft</span><span class="dot bad">2 to fix</span><span class="av">BC</span><span class="mono">2 Nov</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile">35</span><span class="tx"><b>Steel dispenser with legs, 30cm</b><span>35STD30 · Dispensers · Polpack</span></span><span class="meta"><span class="dot info">Submitted</span><span class="dot ok">Ready</span><span class="av">BC</span><span class="mono">2 Nov</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile">35</span><span class="tx"><b>Steel dispenser with legs, 70cm</b><span>35STD70 · Dispensers · Polpack</span></span><span class="meta"><span class="dot ok">ERP upload</span><span class="dot ok">Ready</span><span class="av">BC</span><span class="mono">12 Oct</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile">ZP</span><span class="tx"><b>Stainless steel urn, 20L</b><span>ZP008811 · Urns &amp; boilers · Burco</span></span><span class="meta"><span class="dot ok">ERP upload</span><span class="dot ok">Ready</span><span class="av">BC</span><span class="mono">1 Oct</span></span></div>
+                </div>
+              </div>
+              <div class="grp2 open"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Disposables</span><span class="cnt">4,118</span><button class="more" aria-label="Options">⋯</button></div>
+                <div class="kids">
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile o">H</span><span class="tx"><b>Agora single walled hot cup, 8oz</b><span>ZP007114 · Hot cups · Huhtamaki</span></span><span class="meta"><span class="dot info">Submitted</span><span class="dot warn">3 tips</span><span class="av v">AJ</span><span class="mono">31 Oct</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile">D</span><span class="tx"><b>PS hot cup sip lid, 80mm</b><span>ZP007120 · Lids · Dart</span></span><span class="meta"><span class="dot info">Buyer review</span><span class="dot ok">Ready</span><span class="av v">AJ</span><span class="mono">30 Oct</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile g">V</span><span class="tx"><b>Bagasse clamshell 9", compostable</b><span>ZP005506 · Food containers · Vegware</span></span><span class="meta"><span class="dot info">Submitted</span><span class="dot bad">1 to fix</span><span class="av">BC</span><span class="mono">22 Oct</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile">N</span><span class="tx"><b>Aluminium foil container 1000ml with lid</b><span>ZP002204 · Food containers · Nicholl</span></span><span class="meta"><span class="dot ok">ERP upload</span><span class="dot ok">Ready</span><span class="av">BC</span><span class="mono">18 Oct</span></span></div>
+                  <div class="rrow" style="--d:2" data-open="record"><span class="tile g">V</span><span class="tx"><b>Wooden cutlery set, kraft sleeve</b><span>ZP006140 · Cutlery · Vegware</span></span><span class="meta"><span class="dot ok">ERP upload</span><span class="dot ok">Ready</span><span class="av v">AJ</span><span class="mono">15 Oct</span></span></div>
+                </div>
+              </div>
+              <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Bags</span><span class="cnt">902</span><button class="more" aria-label="Options">⋯</button></div></div>
+              <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">PPE</span><span class="cnt">611</span><button class="more" aria-label="Options">⋯</button></div></div>
+              <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Cleaning</span><span class="cnt">687</span><button class="more" aria-label="Options">⋯</button></div></div>
+            </div>
+          </div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Industrial</span><span class="avs"><span class="av p">SW</span></span><span class="cnt">877</span><button class="more" aria-label="Options">⋯</button></div></div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">No category</span><span class="cnt">2,882</span><button class="more" aria-label="Options">⋯</button></div></div>
+        </div>
+        <!-- flat: the dense table in the same panel -->
+        <div class="panel flat">
+          <table class="tbl">
+            <thead><tr><th>Stock code</th><th>Description</th><th>Division</th><th>Class group</th><th>Category</th><th>Buyer</th><th>Supplier</th><th>Registration</th><th>Checks</th><th class="r">Updated</th></tr></thead>
+            <tbody>
+              <tr data-open="record"><td class="k">35STD50</td><td class="t">Steel dispenser with legs, 50cm</td><td>Retail</td><td>Catering equipment</td><td>Dispensers</td><td>Barbara Concannon</td><td>Polpack</td><td><span class="dot">Draft</span></td><td><span class="dot bad">2 to fix</span></td><td class="r mono num faint">2 Nov</td></tr>
+              <tr data-open="record"><td class="k">35STD30</td><td class="t">Steel dispenser with legs, 30cm</td><td>Retail</td><td>Catering equipment</td><td>Dispensers</td><td>Barbara Concannon</td><td>Polpack</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">2 Nov</td></tr>
+              <tr data-open="record"><td class="k">ZP007114</td><td class="t">Agora single walled hot cup, 8oz</td><td>Retail</td><td>Disposables</td><td>Hot cups</td><td>Adam Jones</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot warn">3 tips</span></td><td class="r mono num faint">31 Oct</td></tr>
+              <tr data-open="record"><td class="k">ZP007120</td><td class="t">PS hot cup sip lid, 80mm</td><td>Retail</td><td>Disposables</td><td>Lids</td><td>Adam Jones</td><td>Dart</td><td><span class="dot info">Buyer review</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">30 Oct</td></tr>
+              <tr data-open="record"><td class="k">AG4420</td><td class="t">Silage wrap 750mm × 1500m, green</td><td>Agri</td><td>Silage</td><td>Wrap</td><td>Mark Devlin</td><td>Trioplast</td><td><span class="dot ok">ERP upload</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">28 Oct</td></tr>
+              <tr data-open="record"><td class="k">IND2210</td><td class="t">Pallet stretch film 500mm, 23µ, machine grade</td><td>Industrial</td><td>Stretch film</td><td>Machine film</td><td>Sinead Walsh</td><td>Manuli</td><td><span class="dot info">QA review</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">27 Oct</td></tr>
+              <tr data-open="record"><td class="k">ZP003318</td><td class="t">Kraft paper carrier bag, twisted handle, large</td><td>Retail</td><td>Bags</td><td>Paper bags</td><td>Adam Jones</td><td>Smurfit Kappa</td><td><span class="dot ok">ERP upload</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">24 Oct</td></tr>
+              <tr data-open="record"><td class="k">ZP005506</td><td class="t">Bagasse clamshell 9", compostable</td><td>Retail</td><td>Disposables</td><td>Food containers</td><td>Barbara Concannon</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot bad">1 to fix</span></td><td class="r mono num faint">22 Oct</td></tr>
+              <tr data-open="record"><td class="k">ZP001187</td><td class="t">Blue nitrile gloves, powder-free, M</td><td>Retail</td><td>PPE</td><td>Gloves</td><td>Sinead Walsh</td><td>Unigloves</td><td><span class="dot ok">ERP upload</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">20 Oct</td></tr>
+              <tr data-open="record"><td class="k">AG1072</td><td class="t">Net wrap 1.23m × 3000m</td><td>Agri</td><td>Silage</td><td>Net wrap</td><td>Mark Devlin</td><td>Tama</td><td><span class="dot">Draft</span></td><td><span class="dot warn">1 tip</span></td><td class="r mono num faint">19 Oct</td></tr>
+              <tr data-open="record"><td class="k">IND0931</td><td class="t">Corrugated box 600 × 400 × 400mm, double wall</td><td>Industrial</td><td>Cartons</td><td>Boxes</td><td>Sinead Walsh</td><td>Smurfit Kappa</td><td><span class="dot ok">ERP upload</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">17 Oct</td></tr>
+              <tr data-open="record"><td class="k">ZP004471</td><td class="t">Greaseproof paper sheets 250 × 375mm</td><td>Retail</td><td>Disposables</td><td>Wrap &amp; sheets</td><td>Adam Jones</td><td>Huhtamaki</td><td><span class="dot ok">ERP upload</span></td><td><span class="dot ok">Ready</span></td><td class="r mono num faint">9 Oct</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="status"><span class="dot ok">Synced with Dynamics 09:41</span><span>1–50 of 10,819</span><span class="grow"></span><span>↑↓ move · Enter opens · / search</span></div>
+    </section>
+
+    <!-- ============ PRODUCT RECORD ============ -->
+    <section class="view" id="record" aria-label="Product" data-mode="read" data-drawer="closed">
+      <div class="pagehead">
+        <button class="btn icon" data-v="products" aria-label="Back to products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h1 title="Steel dispenser with legs, 50cm">Steel dispenser with legs, 50cm</h1>
+        <span class="sub">35STD50 · Dispensers · 3 variants</span>
+        <span class="sep"></span>
+        <span class="dot ok if-read" style="font-size: var(--text-small)">Enabled</span>
+        <span class="toggle on if-edit" style="font-size: var(--text-small)"><i></i>Enabled</span>
+        <button class="btn" id="checksbtn"><span class="dot bad">2 to fix</span></button>
+        <button class="btn">✦ Suggest with AI</button>
+        <span class="if-edit tiny muted">Unsaved · 2 fields</span>
+        <button class="btn s if-edit">Cancel</button>
+        <button class="btn p if-edit">Save</button>
+        <button class="btn p if-read">Edit <span class="kbd">E</span></button>
+      </div>
+
+      <div class="stage">
+        <ol aria-label="Registration stage">
+          <li class="done">✓ Draft</li>
+          <li class="now">Submitted</li>
+          <li>Buyer review</li>
+          <li>QA review</li>
+          <li>ERP upload</li>
+        </ol>
+        <span class="rev">rev 3</span>
+        <button class="btn s sm">Move to Buyer review ▾</button>
+      </div>
+
+      <div class="scroll">
+        <div class="record">
+          <nav class="index" aria-label="Sections">
+            <span class="ey">Sections</span>
+            <a href="#g-general" aria-current="true">General</a>
+            <a href="#g-class">Classification</a>
+            <a href="#g-supplier">Supplier &amp; buying <span class="n">1</span></a>
+            <a href="#g-logistics">Logistics <span class="n">1</span></a>
+            <a href="#g-packaging">Packaging</a>
+            <a href="#g-compliance">Compliance</a>
+            <a href="#g-sustain">Sustainability</a>
+            <a href="#g-trade">Trade &amp; customs</a>
+            <a href="#g-cost">Cost &amp; stock</a>
+            <a href="#g-docs">Documents</a>
+            <a href="#g-web">Web shop (Agora)</a>
+            <a href="#g-print">Print catalogue</a>
+          </nav>
+
+          <div class="sheet">
+            <section class="grp" id="g-general">
+              <h2>General <span class="sub">11 fields</span></h2>
+              <div class="grid">
+                <div class="fr"><label>Stock code <span class="req">*</span></label><div class="v"><span class="read mono">35STD50</span><div class="edit"><input class="input mono" value="35STD50" readonly style="background: var(--bg-well)"></div></div></div>
+                <div class="fr"><label>Name <span class="req">*</span></label><div class="v"><span class="read">Steel dispenser with legs, 50cm</span><div class="edit"><input class="input" value="Steel dispenser with legs, 50cm"></div></div></div>
+                <div class="fr"><label>Unique stock code</label><div class="v"><span class="read mono">ZP000046</span><div class="edit"><input class="input mono" value="ZP000046"></div></div></div>
+                <div class="fr"><label>Zeus barcode</label><div class="v"><span class="read mono num">5397054349991</span><div class="edit"><input class="input mono" value="5397054349991"></div></div></div>
+                <div class="fr"><label>Product code</label><div class="v"><span class="read e">—</span><div class="edit"><input class="input"></div></div></div>
+                <div class="fr"><label>Zeus company</label><div class="v"><span class="read lnk">Zeus Packaging (UK) Limited</span><div class="edit lookup"><input class="input" value="Zeus Packaging (UK) Limited"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Machine washable</label><div class="v"><span class="read">No</span><div class="edit"><span class="toggle"><i></i>No</span></div></div></div>
+                <div class="fr"><label>Microwave / oven safe</label><div class="v"><span class="read">No</span><div class="edit"><span class="toggle"><i></i>No</span></div></div></div>
+                <div class="fr"><label>AI enriched</label><div class="v"><span class="read">Yes</span><div class="hint">Written by AI, approved 14 Oct 2026</div></div></div>
+                <div class="fr"><label>URL key</label><div class="v"><span class="read mono">35std50</span><div class="edit"><input class="input mono" value="35std50"></div></div></div>
+                <div class="fr span"><label>Short description <span class="req">*</span></label><div class="v"><span class="read">Steel dispenser with legs, 50cm, for efficient and sturdy dispensing in commercial settings. Suitable for standard tables; catering and foodservice use.</span><div class="edit"><textarea class="input" rows="3">Steel dispenser with legs, 50cm, for efficient and sturdy dispensing in commercial settings. Suitable for standard tables; catering and foodservice use.</textarea></div></div></div>
+                <div class="fr span"><label>Description <span class="req">*</span></label><div class="v"><span class="read"><p>This dispenser is made of high-quality stainless steel, ensuring durability and longevity. The legs provide stability on standard tables; its 50cm width suits catering and foodservice operations.</p><p>Usage and care: place on a stable surface. Clean the steel surface regularly to maintain its appearance.</p></span><div class="edit"><textarea class="input" rows="5">This dispenser is made of high-quality stainless steel, ensuring durability and longevity. The legs provide stability on standard tables; its 50cm width suits catering and foodservice operations.
+
+Usage and care: place on a stable surface. Clean the steel surface regularly to maintain its appearance.</textarea></div></div></div>
+              </div>
+            </section>
+
+            <section class="grp" id="g-class">
+              <h2>Classification <span class="sub">6 fields</span></h2>
+              <div class="grid">
+                <div class="fr"><label>Division <span class="req">*</span></label><div class="v"><span class="read lnk">Retail</span><div class="edit lookup"><input class="input" value="Retail"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Material type</label><div class="v"><span class="read lnk">Stainless steel</span><div class="edit lookup"><input class="input" value="Stainless steel"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Class group <span class="req">*</span></label><div class="v"><span class="read lnk">Catering equipment</span><div class="edit lookup"><input class="input" value="Catering equipment"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Application</label><div class="v"><span class="read">Foodservice, Hospitality</span><div class="edit lookup"><input class="input" value="Foodservice, Hospitality"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Category <span class="req">*</span></label><div class="v"><span class="read lnk">Dispensers</span><div class="edit lookup"><input class="input" value="Dispensers"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr dirty"><label>Sub-category</label><div class="v"><span class="read lnk">Steel dispensers</span><div class="edit lookup"><input class="input" value="Steel dispensers"><button class="x" aria-label="Clear">×</button></div><div class="hint if-edit">Changed · was “Dispensers (other)”</div></div></div>
+              </div>
+            </section>
+
+            <section class="grp" id="g-supplier">
+              <h2>Supplier &amp; buying <span class="sub">8 fields</span></h2>
+              <div class="grid">
+                <div class="fr"><label>Supplier account</label><div class="v"><span class="read lnk">141 · Polpack</span><div class="edit lookup"><input class="input" value="141 · Polpack"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Supplier stock code</label><div class="v"><span class="read mono">PP-STD-50</span><div class="edit"><input class="input mono" value="PP-STD-50"></div></div></div>
+                <div class="fr dirty"><label>Buyer <span class="req">*</span></label><div class="v">
+                  <span class="read e">—</span>
+                  <div class="edit lookup">
+                    <input class="input search focus bad" value="bar" aria-expanded="true" role="combobox">
+                    <button class="x" aria-label="Clear">×</button>
+                    <div class="menu" role="listbox">
+                      <div class="ey">Recent</div>
+                      <div class="mi on"><span><b>Bar</b>bara Concannon</span><span class="d">UK · 2,114 products</span></div>
+                      <div class="ey">All · 38 buyers</div>
+                      <div class="mi"><span><b>Bar</b>bara Concannon</span><span class="d">UK · 2,114</span></div>
+                      <div class="mi"><span><b>Bar</b>ry Nolan</span><span class="d">IE · 412</span></div>
+                      <div class="mi"><span>Ciara <b>Bar</b>rett</span><span class="d">IE · 96</span></div>
+                      <div class="mi"><span>Eoin <b>Bar</b>ry</span><span class="d">UK · 0</span></div>
+                      <div class="mf"><span>4 of 38</span><span class="grow"></span><span>↑↓ move · Enter picks · Esc closes · ⌫ clears</span></div>
+                    </div>
+                  </div>
+                  <div class="err">Buyer is required before Buyer review.</div>
+                </div></div>
+                <div class="fr"><label>Category manager</label><div class="v"><span class="read e">—</span><div class="edit lookup"><input class="input search" placeholder="Look for a record"></div></div></div>
+                <div class="fr"><label>Lead period</label><div class="v"><span class="read">6 weeks</span><div class="edit"><input class="input" value="6 weeks"></div></div></div>
+                <div class="fr"><label>Supplier location</label><div class="v"><span class="read lnk">Poland</span><div class="edit lookup"><input class="input" value="Poland"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Sales representative</label><div class="v"><span class="read e">—</span><div class="edit lookup"><input class="input search" placeholder="Look for a record"></div></div></div>
+                <div class="fr"><label>Supplier product code</label><div class="v"><span class="read e">—</span><div class="edit"><input class="input"></div></div></div>
+              </div>
+            </section>
+
+            <section class="grp" id="g-logistics">
+              <h2>Logistics <span class="sub">9 fields</span></h2>
+              <div class="grid">
+                <div class="fr"><label>Units per case</label><div class="v"><span class="read num">1</span><div class="edit"><input class="input num" value="1"></div></div></div>
+                <div class="fr"><label>Case weight</label><div class="v"><span class="read num">3.2 kg</span><div class="edit inline"><input class="input num" value="3.2"><select class="input" style="width: 110px"><option>kg</option><option>g</option></select></div></div></div>
+                <div class="fr"><label>Cases per pallet</label><div class="v"><span class="read num">24</span><div class="edit"><input class="input num" value="24"></div></div></div>
+                <div class="fr"><label>Case dimensions</label><div class="v"><span class="read num">52 × 30 × 30 cm</span><div class="edit inline"><input class="input num" value="52"><input class="input num" value="30"><input class="input num" value="30"></div></div></div>
+                <div class="fr"><label>Commodity code <span class="req">*</span></label><div class="v"><span class="read e">—</span><div class="edit"><input class="input mono bad" placeholder="e.g. 7323 93 00"></div><div class="err">Commodity code is required for ERP upload.</div></div></div>
+                <div class="fr"><label>Country of origin</label><div class="v"><span class="read lnk">Poland</span><div class="edit lookup"><input class="input" value="Poland"><button class="x" aria-label="Clear">×</button></div></div></div>
+                <div class="fr"><label>Unit of measure</label><div class="v"><span class="read">Each</span><div class="edit"><select class="input"><option>Each</option><option>Case</option><option>Pallet</option></select></div></div></div>
+                <div class="fr"><label>Shelf life</label><div class="v"><span class="read e">—</span><div class="edit"><input class="input"></div></div></div>
+              </div>
+            </section>
+
+            <section class="grp" id="g-packaging">
+              <h2>Packaging <span class="sub">5 fields</span></h2>
+              <div class="grid">
+                <div class="fr"><label>Pack type</label><div class="v"><span class="read">Carton</span><div class="edit"><select class="input"><option>Carton</option><option>Bag</option><option>Roll</option></select></div></div></div>
+                <div class="fr"><label>Recyclable</label><div class="v"><span class="read">Yes</span><div class="edit"><span class="toggle on"><i></i>Yes</span></div></div></div>
+                <div class="fr"><label>Inner quantity</label><div class="v"><span class="read num">1</span><div class="edit"><input class="input num" value="1"></div></div></div>
+                <div class="fr"><label>Packaging material</label><div class="v"><span class="read lnk">Corrugated board</span><div class="edit lookup"><input class="input" value="Corrugated board"><button class="x" aria-label="Clear">×</button></div></div></div>
+              </div>
+            </section>
+
+            <section class="grp" id="g-compliance"><h2>Compliance <span class="sub">14 fields · not drawn</span></h2></section>
+            <section class="grp" id="g-sustain"><h2>Sustainability <span class="sub">12 fields · not drawn</span></h2></section>
+            <section class="grp" id="g-trade"><h2>Trade &amp; customs <span class="sub">10 fields · not drawn</span></h2></section>
+            <section class="grp" id="g-cost"><h2>Cost &amp; stock <span class="sub">18 fields · not drawn</span></h2></section>
+            <section class="grp" id="g-docs"><h2>Documents <span class="sub">6 fields · not drawn</span></h2></section>
+            <section class="grp" id="g-web"><h2>Web shop (Agora) <span class="sub">31 fields · not drawn</span></h2></section>
+            <section class="grp" id="g-print"><h2>Print catalogue <span class="sub">9 fields · not drawn</span></h2><div style="height: 40vh"></div></section>
+          </div>
+        </div>
+      </div>
+
+      <aside class="drawer" aria-label="Checks">
+        <header><span>Checks</span><span class="tiny muted mono" style="font-family: var(--font-mono); font-weight: 400">Online Store · en-US</span><span class="grow"></span><button class="btn icon sm" id="drawerclose" aria-label="Close">×</button></header>
+        <div class="body">
+          <div class="issue"><span class="dot bad"></span><span>Buyer is required before Buyer review.</span></div>
+          <div class="issue"><span class="dot bad"></span><span>Commodity code is required for ERP upload.</span></div>
+          <div class="issue"><span class="dot warn"></span><span>Description is under 300 characters for Web shop.</span></div>
+          <div class="issue"><span class="dot warn"></span><span>No image for Print catalogue.</span></div>
+          <h4>Complete per channel</h4>
+          <div class="meter"><span class="mono tiny faint">Online</span><span class="bar2"><i style="width: 86%"></i></span><span class="mono tiny num muted" style="text-align:right">86%</span></div>
+          <div class="meter"><span class="mono tiny faint">Trade</span><span class="bar2"><i class="w" style="width: 71%"></i></span><span class="mono tiny num muted" style="text-align:right">71%</span></div>
+          <div class="meter"><span class="mono tiny faint">Print</span><span class="bar2"><i class="b" style="width: 40%"></i></span><span class="mono tiny num muted" style="text-align:right">40%</span></div>
+          <h4>Suggestions <span class="tiny muted" style="font-weight:400">· 2, from this product's own text</span></h4>
+          <div class="ai-card"><div class="t">Material type</div><div class="r"><b>Now</b><span>—</span><b>Suggest</b><span>Stainless steel</span></div><div class="inline"><button class="btn s sm">Use this</button><button class="btn sm">Skip</button></div></div>
+          <div class="ai-card"><div class="t">Application</div><div class="r"><b>Now</b><span>Foodservice</span><b>Suggest</b><span>Foodservice, Hospitality</span></div><div class="inline"><button class="btn s sm">Use this</button><button class="btn sm">Skip</button></div></div>
+          <h4>Variants</h4>
+          <div class="tiny muted mono">35STD30 · 35STD50 · 35STD70</div>
+          <h4>Record</h4>
+          <div class="tiny muted">Created 3 Mar 2024 · Updated 2 Nov 2026 by Barbara Concannon</div>
+        </div>
+      </aside>
+      <div class="status"><span class="dot ok">Synced with Dynamics 09:41</span><span>rev 3 · Barbara Concannon · 2 Nov</span><span class="grow"></span><span>E edit · Esc cancel · Ctrl+S save</span></div>
+    </section>
+
+    <!-- ============ MASTER DATA LISTS ============ -->
+    <section class="view" id="lists" aria-label="Master data">
+      <div class="topbar"><div class="search"><input class="input sm search" aria-label="Search lists" placeholder="Search 41 lists"><kbd>/</kbd></div></div>
+      <div class="head">
+        <div class="t"><h1>Master data</h1><p>The 41 reference lists the product sheet looks up, grouped by section. Entries in use can't be deleted — merge them.</p></div>
+        <div class="acts">
+          <button class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>All lists<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="btn s" data-v="tree">Category tree</button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="panel">
+          <div class="grp2 open"><div class="frow cur"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Classification</span><span class="cnt">5</span></div>
+            <div class="kids">
+              <div class="rrow show" style="--d:1" data-open="list"><span class="tile">mt</span><span class="tx"><b>Material type</b><span>materialtype · 812 entries · 640 in use · 2 duplicates</span></span><span class="meta"><span class="dot warn">172 unused</span><span class="mono">2 Nov</span></span></div>
+              <div class="rrow" style="--d:1" data-open="list"><span class="tile">ap</span><span class="tx"><b>Application</b><span>application · 96 entries · 70 in use</span></span><span class="meta"><span class="dot warn">26 unused</span><span class="mono">27 Oct</span></span></div>
+              <div class="rrow" style="--d:1" data-open="list"><span class="tile">cg</span><span class="tx"><b>Class group</b><span>classgroup · 48 entries · 44 in use</span></span><span class="meta"><span class="dot ok">4 unused</span><span class="mono">20 Oct</span></span></div>
+              <div class="rrow" style="--d:1" data-open="list"><span class="tile">dv</span><span class="tx"><b>Division</b><span>division · 5 entries · 4 in use</span></span><span class="meta"><span class="dot ok">1 unused</span><span class="mono">12 Sep</span></span></div>
+            </div>
+          </div>
+          <div class="grp2 open"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Supplier &amp; buying</span><span class="cnt">4</span></div>
+            <div class="kids">
+              <div class="rrow" style="--d:1" data-open="list"><span class="tile">sa</span><span class="tx"><b>Supplier account</b><span>supplieraccount · 1,204 entries · 980 in use</span></span><span class="meta"><span class="dot warn">224 unused</span><span class="mono">1 Nov</span></span></div>
+              <div class="rrow" style="--d:1" data-open="list"><span class="tile">by</span><span class="tx"><b>Buyer</b><span>salesperson · 38 entries · 31 in use</span></span><span class="meta"><span class="dot ok">7 unused</span><span class="mono">28 Oct</span></span></div>
+            </div>
+          </div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Logistics</span><span class="cnt">6</span></div></div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Compliance</span><span class="cnt">7</span></div></div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Packaging</span><span class="cnt">4</span></div></div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Cost &amp; stock</span><span class="cnt">5</span></div></div>
+          <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Web shop &amp; print</span><span class="cnt">10</span></div></div>
+        </div>
+      </div>
+      <div class="status"><span class="dot ok">Synced with Dynamics 09:41</span><span>41 lists</span><span class="grow"></span><span>Enter opens</span></div>
+    </section>
+
+    <!-- ============ ONE LIST ============ -->
+    <section class="view" id="list" aria-label="Material type">
+      <div class="pagehead">
+        <button class="btn icon" data-v="lists" aria-label="Back to master data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h1>Material type</h1>
+        <span class="sub">materialtype · 812 entries · 640 in use</span>
+        <span class="sep"></span>
+        <input class="input sm" placeholder="New entry name" style="width: 240px">
+        <button class="btn p">Add</button>
+      </div>
+      <div class="head">
+        <div class="t"><p>Classification · Entries in use can't be deleted — merge them into the one that should stay.</p></div>
+        <div class="acts">
+          <button class="fsel on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Duplicates · 2<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>Most used<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="panel">
+          <div class="rrow" style="--d:0"><span class="tile">PP</span><span class="tx"><b>Polypropylene (PP)</b><span>r1023 · 2,410 products · used today</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled title="In use: merge it instead">Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">CB</span><span class="tx"><b>Corrugated board</b><span>r1041 · 1,870 products · used today</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow show" style="--d:0"><span class="tile">SS</span><span class="tx"><b>Stainless steel</b><span>r1007 · 1,204 products · used 2 Nov</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled title="In use: merge it instead">Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">PS</span><span class="tx"><b>Polystyrene (PS)</b><span>r1011 · 1,105 products · used 31 Oct</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">PE</span><span class="tx"><b>PET</b><span>r1015 · 1,002 products · used 30 Oct</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">KP</span><span class="tx"><b>Kraft paper</b><span>r1019 · 884 products · used 28 Oct</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">HD</span><span class="tx"><b>HDPE</b><span>r1030 · 640 products · used 24 Oct</span></span><span class="meta"><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">ST</span><span class="tx"><b>Steel</b><span>r1388 · 318 products · used 12 Oct</span></span><span class="meta"><span class="dot warn">Duplicate</span><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">SS</span><span class="tx"><b>Stainless Steel</b><span>r1592 · 12 products · used 3 Mar</span></span><span class="meta"><span class="dot warn">Duplicate</span><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d" disabled>Delete</button></span></span></div>
+          <div class="rrow" style="--d:0"><span class="tile">GL</span><span class="tx"><b>Glass</b><span>r1602 · 0 products · never used</span></span><span class="meta"><span class="dot">Unused</span><span class="acts"><button class="btn sm">Rename</button><button class="btn sm">Merge</button><button class="btn sm d">Delete</button></span></span></div>
+        </div>
+      </div>
+      <div class="status"><span class="dot ok">Synced with Dynamics 09:41</span><span>10 of 812 · filtered</span><span class="grow"></span><span>Rename · Merge · Delete show on hover and focus</span></div>
+    </section>
+
+    <!-- ============ CATEGORY TREE ============ -->
+    <section class="view" id="tree" aria-label="Category tree">
+      <div class="pagehead">
+        <button class="btn icon" data-v="lists" aria-label="Back to master data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h1>Category tree</h1>
+        <span class="sub">Division › Class group › Category › Sub-category · 1,312 nodes</span>
+        <span class="sep"></span>
+        <div class="search" style="position: relative; width: 280px"><input class="input sm search" placeholder="Find a category" aria-label="Find a category"></div>
+        <button class="btn s">New division</button>
+      </div>
+      <div class="split">
+        <div class="scroll">
+          <div class="panel">
+            <div class="grp2 open"><div class="frow cur"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Retail</span><span class="ey">Division</span><span class="cnt">6,730</span><button class="more" aria-label="Options">⋯</button></div>
+              <div class="kids">
+                <div class="grp2 open"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Catering equipment</span><span class="ey">Class group</span><span class="cnt">412</span><button class="more" aria-label="Options">⋯</button></div>
+                  <div class="kids">
+                    <div class="grp2 open"><div class="frow" style="--d:2"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Dispensers</span><span class="ey">Category</span><span class="cnt">38</span><button class="more" aria-label="Options">⋯</button></div>
+                      <div class="kids">
+                        <div class="rrow sel" style="--d:3"><span class="tile">14</span><span class="tx"><b>Steel dispensers</b><span>Sub-category · 14 products</span></span><span class="meta"><span class="mono">14</span></span></div>
+                        <div class="rrow" style="--d:3"><span class="tile">24</span><span class="tx"><b>Plastic dispensers</b><span>Sub-category · 24 products</span></span><span class="meta"><span class="mono">24</span></span></div>
+                      </div>
+                    </div>
+                    <div class="grp2"><div class="frow" style="--d:2"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Cutlery</span><span class="cnt">96</span><button class="more" aria-label="Options">⋯</button></div></div>
+                    <div class="grp2"><div class="frow" style="--d:2"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Trays</span><span class="cnt">61</span><button class="more" aria-label="Options">⋯</button></div></div>
+                    <div class="grp2"><div class="frow" style="--d:2"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Urns &amp; boilers</span><span class="cnt">217</span><button class="more" aria-label="Options">⋯</button></div></div>
+                  </div>
+                </div>
+                <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Disposables</span><span class="cnt">4,118</span><button class="more" aria-label="Options">⋯</button></div></div>
+                <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Bags</span><span class="cnt">902</span><button class="more" aria-label="Options">⋯</button></div></div>
+                <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">PPE</span><span class="cnt">611</span><button class="more" aria-label="Options">⋯</button></div></div>
+                <div class="grp2"><div class="frow" style="--d:1"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Cleaning</span><span class="cnt">687</span><button class="more" aria-label="Options">⋯</button></div></div>
+              </div>
+            </div>
+            <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Agri</span><span class="cnt">330</span><button class="more" aria-label="Options">⋯</button></div></div>
+            <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Industrial</span><span class="cnt">877</span><button class="more" aria-label="Options">⋯</button></div></div>
+            <div class="grp2"><div class="frow"><span class="ch">›</span><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h6l2 2h10v11H3z"/></svg><span class="nm">Other subsidiaries</span><span class="cnt z">0</span><button class="more" aria-label="Options">⋯</button></div></div>
+          </div>
+        </div>
+        <aside class="pane" aria-label="Selected category">
+          <h3>Steel dispensers</h3>
+          <div class="crumb">Sub-category · Retail › Catering equipment › Dispensers</div>
+          <div class="fr"><label>Products</label><div class="v"><span class="read">14 directly · 14 including below</span></div></div>
+          <div class="fr"><label>Name</label><div class="v"><input class="input" value="Steel dispensers"></div></div>
+          <div class="fr"><label>Sits under</label><div class="v"><div class="lookup"><input class="input" value="Dispensers"><button class="x" aria-label="Clear">×</button></div><div class="hint">Retail › Catering equipment</div></div></div>
+          <div class="row"><button class="btn d sm" disabled title="Products are filed here">Delete</button><span style="flex:1"></span><button class="btn p sm" disabled>Save</button></div>
+          <span class="ey">Add under Dispensers</span>
+          <div class="inline"><input class="input" placeholder="New sub-category name"><button class="btn s">Add</button></div>
+        </aside>
+      </div>
+      <div class="status"><span class="dot ok">Synced with Dynamics 09:41</span><span>1,312 nodes · counts include everything filed underneath</span><span class="grow"></span><span>Moving a category takes its products with it</span></div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+// Mockup-only switching. No product logic here.
+const SAVED = { draft: ['Drafts', '4 products not yet submitted · yours.'], submitted: ['Submitted', '3 products waiting for a buyer.'], attention: ['Needs attention', '14 products with something to fix before their next stage.'], import: ['Import', 'No sheets in progress. Drop an .xlsx on this page to start one.'] };
+const nav = document.getElementById('nav');
+const show = (v, btn) => {
+  document.body.dataset.view = v;
+  for (const b of nav.querySelectorAll('.row')) b.toggleAttribute('aria-current', b === (btn ?? nav.querySelector(`.row[data-v="${v}"]`)));
+};
+nav.addEventListener('click', (e) => {
+  const b = e.target.closest('.row'); if (!b) return;
+  show(b.dataset.v, b);
+  if (b.dataset.v === 'products') {
+    const s = SAVED[b.dataset.saved] ?? ['Products', 'Zeus Packaging (UK) · Online Store · en-US · grouped by Division › Class group.'];
+    document.getElementById('products-h1').textContent = s[0];
+    document.getElementById('products-sub').textContent = s[1];
+  }
+});
+document.addEventListener('click', (e) => {
+  const back = e.target.closest('[data-v]:not(.row)'); if (back) return show(back.dataset.v);
+  const open = e.target.closest('[data-open]'); if (open && !e.target.closest('.btn')) return show(open.dataset.open, nav.querySelector(open.dataset.open === 'record' ? '.row[data-v="products"]' : '.row[data-v="lists"]'));
+  const fold = e.target.closest('.frow'); if (fold && !e.target.closest('.more')) fold.parentElement.classList.toggle('open');
+});
+const press = (group, attr, fn) => group.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of group.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+  fn(b.dataset[attr]);
+});
+press(document.getElementById('densw'), 'd', (d) => document.getElementById('root').classList.toggle('cl-ds--compact', d === 'compact'));
+press(document.getElementById('themesw'), 't', (t) => { document.documentElement.dataset.mode = t; });
+press(document.getElementById('modesw'), 'm', (m) => { show('record', nav.querySelector('.row[data-v="products"]')); document.getElementById('record').dataset.mode = m; });
+press(document.getElementById('listsw'), 'l', (l) => { document.body.dataset.list = l; });
+const rec = document.getElementById('record');
+document.getElementById('checksbtn').onclick = () => { rec.dataset.drawer = rec.dataset.drawer === 'open' ? 'closed' : 'open'; };
+document.getElementById('drawerclose').onclick = () => { rec.dataset.drawer = 'closed'; };
+// Section index follows the scroll (scroll-spy), as the real SectionIndex primitive will.
+const links = [...document.querySelectorAll('.index a')];
+rec.querySelector('.scroll').addEventListener('scroll', (e) => {
+  const top = e.target.getBoundingClientRect().top;
+  let cur = links[0];
+  for (const a of links) { const s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top - top <= 60) cur = a; }
+  for (const a of links) a.toggleAttribute('aria-current', a === cur);
+});
+for (const a of links) a.addEventListener('click', (e) => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+</script>
+</body>
+</html>

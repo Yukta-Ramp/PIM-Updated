@@ -1,0 +1,8 @@
+*.dump
+*.log
+.env
+node_modules/
+s34/
+shots/
+web/dist/
+zeus.env

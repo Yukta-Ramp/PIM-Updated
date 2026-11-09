@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clane PIM grid mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. DS tokens that exist today (clane-client/src/ds/tokens.css).
+      Values verbatim. The PIM adds nothing here.
+   ===================================================================== */
+.cl-ds {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --navy-950: #070e1c; --navy-900: #0a1224; --navy-850: #0c1a35; --navy-800: #122b57; --navy-700: #1c3563;
+  --ink: #14233d;
+  --text-primary: #14233d; --text-secondary: #5a6b86; --text-tertiary: #8a9bb8; --text-faint: #9aa9c2;
+  --text-on-dark: #f7f9fc; --text-dark-secondary: #a9b6ce; --text-dark-mono: #c7d2e6; --text-dark-tertiary: #8a9bb8; --text-dark-faint: #7e8fac; --text-dark-dim: #6e7f9c;
+  --border-dark-1: rgba(222,230,242,.08); --border-dark-2: rgba(222,230,242,.12); --border-dark-3: rgba(222,230,242,.18);
+  --surface-dark-raised: rgba(255,255,255,.04);
+
+  --bg-page: #f7f9fc; --bg-app: #f4f6fa; --bg-well: #f2f5fa; --surface-card: #ffffff; --surface-overlay: rgba(255,255,255,.92);
+  --border-subtle: #edf1f8; --border-default: #e4eaf3; --border-mid: #dee6f2; --border-strong: #c9d4e5;
+
+  --blue-500: #3e7bfa; --blue-600: #2f63d3; --blue-on-dark: var(--blue-600); --blue-tint: #eef3fe; --blue-tint-border: #dce7fd;
+  --green-600: #1a8f6a; --green-tint: #eaf6f1; --amber-500: #f5a623; --amber-tint: #fdf6e7; --red-500: #e5484d; --red-tint: #fdecea;
+  --orange-500: #ff6a3d; --cta: var(--orange-500); --cta-text: var(--navy-900); --link: var(--blue-500);
+
+  --radius-chip: 6px; --radius-btn: 8px; --radius-btn-lg: 10px; --radius-input: 8px; --radius-card: 12px; --radius-panel: 12px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(10,18,36,.04); --shadow-pop: 0 18px 40px -16px rgba(10,18,36,.36);
+  --focus-ring: 0 0 0 3px rgba(62,123,250,.18); --ease-ui: 200ms cubic-bezier(.22,.61,.36,1); --tracking-eyebrow: .12em;
+
+  --text-body: 14.5px; --text-ui: 14px; --text-small: 13px; --text-eyebrow: 11px; --text-meta: 11.5px; --text-microlabel: 10px;
+  --text-h3: 18px; --text-title: 24px; --weight-heading: 400;
+
+  /* ===================================================================
+     2. NEW tokens. Defaults equal what the primitives hard-code today,
+        so adding them changes nothing in the other builds.
+     =================================================================== */
+  --text-label: 10.5px; --text-caption: 12px; --text-data: 12.5px; --text-table: 13px; --text-control: 13.5px;
+  --leading-ui: 1.3; --leading-body: 1.5;
+  --control-h-sm: 28px; --control-h: 32px; --control-h-lg: 40px;
+  --field-h: 40px; --field-h-sm: 32px; --field-pad-x: 12px; --field-pad-x-sm: 10px; --field-gap: 7px; --label-w: 160px;
+  --cell-pad-y: 10px; --cell-pad-x: 14px; --menu-pad: 9px 10px; --menu-pad-dense: 6px 8px;
+  --nav-row-h: 36px; --sidebar-w: 240px; --rail-w: 66px; --gutter: 28px;
+  --topbar-h: 60px;        /* Vault PageHeader / search bar */
+  --status-h: 28px;        /* Vault StatusBar */
+  --list-row-h: 44px;      /* Vault folder / record row */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+  --border-w: 1px;
+  --dirty: var(--blue-500); --required: var(--red-500); --surface-sheet: var(--surface-card); --surface-hover: var(--bg-well);
+  --status-ok: var(--green-600); --status-warn: var(--amber-500); --status-bad: var(--red-500); --status-info: var(--blue-500); --status-off: var(--text-faint);
+
+  color: var(--text-primary); font-family: var(--font-body);
+}
+
+/* DS dark block as it exists today (wired to html[data-mode]). The toggle in the sidebar flips it. */
+html[data-mode="dark"] .cl-ds {
+  color-scheme: dark;
+  --bg-page: #0a1224; --bg-app: #070e1c; --surface-card: #101b31; --ink: #f7f9fc; --surface-overlay: rgba(16,27,49,.92);
+  --text-primary: #f7f9fc; --text-secondary: #a9b6ce; --text-tertiary: #8a9bb8; --text-faint: #6e7f9c;
+  --border-subtle: rgba(222,230,242,.07); --border-default: rgba(222,230,242,.11); --border-mid: rgba(222,230,242,.16); --border-strong: rgba(222,230,242,.24);
+  --blue-tint: rgba(62,123,250,.15); --blue-tint-border: rgba(62,123,250,.34); --blue-on-dark: #9dbbff;
+  --green-tint: rgba(26,143,106,.16); --amber-tint: rgba(245,166,35,.14); --red-tint: rgba(229,72,77,.14);
+  --bg-well: #16233c; --cta-text: #0a1224;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4); --shadow-pop: 0 18px 40px -16px rgba(0,0,0,.7); --focus-ring: 0 0 0 3px rgba(62,123,250,.32);
+}
+
+/* ===================================================================
+   3. NEW scope: the Vault-style dark sidebar. The DS Sidebar reads only
+      tokens, so re-pointing them on its root is the whole "dark" variant
+      (Sidebar tone="dark" just adds this class). Stays navy in both modes.
+   =================================================================== */
+.cl-ds .cl-sidebar--dark {
+  --bg-page: var(--navy-900); --surface-card: var(--navy-900);
+  --text-primary: var(--text-on-dark); --text-secondary: var(--text-dark-secondary); --text-tertiary: var(--text-dark-tertiary); --text-faint: var(--text-dark-dim);
+  --bg-well: var(--surface-dark-raised); --surface-hover: rgba(255,255,255,.04); --blue-tint: rgba(255,255,255,.06); --blue-on-dark: var(--text-on-dark);
+  --border-default: var(--border-dark-2); --border-subtle: var(--border-dark-1); --border-mid: var(--border-dark-2); --border-strong: var(--border-dark-3);
+  --focus-ring: 0 0 0 2px rgba(62,123,250,.5);
+}
+html[data-mode="dark"] .cl-ds .cl-sidebar--dark { --bg-page: var(--navy-950); --surface-card: var(--navy-950); }
+
+/* ===================================================================
+   4. Density. The PIM root is <div class="cl-ds cl-ds--compact">.
+      Only this block differs between "Default" and "Compact".
+   =================================================================== */
+.cl-ds.cl-ds--compact {
+  --text-body: 13px; --text-ui: 13px; --text-small: 12.5px; --text-control: 13px; --text-caption: 11.5px;
+  --text-h3: 14px; --text-title: 18px; --weight-heading: 600;
+  --control-h-sm: 26px; --control-h: 28px; --control-h-lg: 36px;
+  --field-h: 28px; --field-h-sm: 26px; --field-pad-x: 8px; --field-pad-x-sm: 8px; --field-gap: 4px; --label-w: 150px;
+  --cell-pad-y: 7px; --cell-pad-x: 10px; --menu-pad: 6px 8px; --menu-pad-dense: 5px 8px;
+  --nav-row-h: 32px; --gutter: 20px; --topbar-h: 48px; --status-h: 24px; --list-row-h: 36px;
+  --radius-btn: 6px; --radius-input: 6px; --radius-card: 10px; --radius-panel: 10px;
+}
+
+/* =====================================================================
+   5. Primitives — written only from the tokens above. No literal sizes.
+   ===================================================================== */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg-app, #f4f6fa); font-family: 'IBM Plex Sans', sans-serif; }
+.cl-ds { font-size: var(--text-body); line-height: var(--leading-ui); }
+.mono { font-family: var(--font-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-secondary); }
+.faint { color: var(--text-faint); }
+.tiny { font-size: var(--text-caption); }
+.ey { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-tertiary); }
+a { color: var(--link); text-decoration: none; }
+svg { width: 1em; height: 1em; flex: none; }
+button { font: inherit; color: inherit; }
+
+/* --- app frame: sidebar + main, nothing across the top --- */
+.app { display: flex; height: 100vh; min-height: 640px; background: var(--bg-app); overflow: hidden; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; background: var(--bg-app); }
+.scroll { flex: 1; min-height: 0; overflow: auto; }
+.view { display: none; flex: 1; min-height: 0; }
+body[data-view="products"] #products, body[data-view="record"] #record, body[data-view="lists"] #lists, body[data-view="list"] #list, body[data-view="tree"] #tree { display: flex; flex-direction: column; }
+
+/* --- sidebar (DS Sidebar, tone="dark") --- */
+.side { position: relative; width: var(--sidebar-w); flex: none; display: flex; flex-direction: column; background: var(--bg-page); color: var(--text-secondary); font-size: var(--text-control); }
+.side .top { flex: 1; min-height: 0; overflow: auto; padding: var(--space-4) var(--space-3) var(--space-3); display: flex; flex-direction: column; }
+.side .brand { display: flex; align-items: center; gap: var(--space-2); height: var(--control-h-lg); padding: 0 var(--space-1); color: var(--text-primary); font-family: var(--font-display); font-weight: 600; font-size: calc(var(--text-h3) + 4px); letter-spacing: -.02em; }
+.side .brand .mark { width: 1.3em; height: 1.3em; display: grid; place-items: center; border-radius: var(--radius-chip); background: var(--orange-500); color: var(--navy-900); }
+.side .brand .prod { color: var(--text-secondary); font-weight: 600; }
+.side .org { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-2); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-btn-lg); background: var(--bg-well); text-align: left; cursor: pointer; width: 100%; }
+.side .org:hover { border-color: var(--border-strong); }
+.side .org .tile { width: var(--control-h); height: var(--control-h); display: grid; place-items: center; border-radius: var(--radius-chip); background: var(--navy-700); color: var(--text-primary); font-family: var(--font-display); font-weight: 600; font-size: var(--text-small); }
+.side .org .n { flex: 1; min-width: 0; }
+.side .org .n b { display: block; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .org .n span { display: block; font-family: var(--font-mono); font-size: var(--text-label); color: var(--text-tertiary); }
+.side .cta { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; height: var(--control-h-lg); margin: var(--space-4) 0; border: 0; border-radius: var(--radius-btn-lg); background: var(--cta); color: var(--cta-text); font-weight: 600; font-size: var(--text-ui); cursor: pointer; box-shadow: var(--shadow-card); }
+.side .cta:hover { filter: brightness(.95); }
+.side .nav { display: flex; flex-direction: column; gap: 1px; }
+.side .nav .ey { padding: var(--space-3) var(--space-3) var(--space-1); color: var(--text-faint); }
+.side .row { position: relative; display: flex; align-items: center; gap: var(--space-3); width: 100%; height: var(--nav-row-h); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-btn); background: transparent; color: var(--text-secondary); text-align: left; cursor: pointer; white-space: nowrap; transition: background var(--ease-ui), color var(--ease-ui); }
+.side .row svg { width: 1.2em; height: 1.2em; color: var(--text-tertiary); }
+.side .row:hover { background: var(--surface-hover); color: var(--text-primary); }
+.side .row[aria-current] { background: var(--blue-tint); color: var(--text-primary); font-weight: 500; }
+.side .row[aria-current] svg { color: var(--blue-500); }
+.side .row[aria-current]::before { content: ''; position: absolute; left: 0; top: var(--space-2); bottom: var(--space-2); width: 3px; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: var(--blue-500); }
+.side .row .c { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-eyebrow); font-variant-numeric: tabular-nums; padding: 1px calc(var(--space-2) - 2px); border-radius: var(--radius-chip); background: var(--bg-well); color: var(--text-tertiary); }
+.side .row[aria-current] .c { background: rgba(255,255,255,.08); color: var(--text-dark-mono); }
+.side .row .c.z { background: transparent; color: var(--text-faint); }
+.side .row .c.amber { background: color-mix(in srgb, var(--amber-500) 20%, transparent); color: var(--amber-500); }
+.side .row .c.bad { background: color-mix(in srgb, var(--red-500) 22%, transparent); color: #ff9a9d; }
+.side .foot { flex: none; border-top: var(--border-w) solid var(--border-subtle); padding: var(--space-2) var(--space-3) var(--space-3); }
+.side .user { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-2); border: 0; border-radius: var(--radius-btn-lg); background: transparent; text-align: left; cursor: pointer; color: var(--text-primary); }
+.side .user:hover { background: var(--surface-hover); }
+.side .user .av { width: var(--control-h); height: var(--control-h); border-radius: 50%; display: grid; place-items: center; background: rgba(62,123,250,.2); box-shadow: inset 0 0 0 1px var(--border-default); font-family: var(--font-display); font-weight: 600; font-size: var(--text-small); }
+.side .user .n { flex: 1; min-width: 0; }
+.side .user .n b { display: block; font-weight: 500; font-size: var(--text-control); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .user .n span { display: block; font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); }
+.side .by { display: block; padding: var(--space-1) var(--space-2) 0; font-family: var(--font-mono); font-size: var(--text-microlabel); letter-spacing: .04em; color: var(--text-faint); }
+.side .collapse { position: absolute; top: calc(var(--space-6) + 2px); right: calc(var(--space-3) * -1); z-index: 3; width: var(--space-6); height: var(--space-6); display: grid; place-items: center; border-radius: 50%; border: var(--border-w) solid var(--border-default); background: var(--bg-page); color: var(--text-tertiary); cursor: pointer; box-shadow: var(--shadow-card); }
+.side .collapse:hover { color: var(--text-primary); }
+/* mockup-only controls, parked in the sidebar so no bar sits across the top */
+.side .mock { margin-top: auto; padding: var(--space-3) 0 0; display: grid; gap: var(--space-1); }
+.side .mock .ey { padding: 0 var(--space-3) var(--space-1); }
+.side .seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-btn); border: var(--border-w) solid var(--border-default); background: var(--bg-well); }
+.side .seg button { flex: 1; height: calc(var(--control-h-sm) - 6px); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-tertiary); font-size: var(--text-caption); cursor: pointer; }
+.side .seg button[aria-pressed="true"] { background: var(--surface-dark-raised); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-default); }
+
+/* --- top search bar (Vault: the only thing across the top of the content) --- */
+.topbar { flex: none; display: flex; align-items: center; gap: var(--space-3); height: var(--topbar-h); padding: 0 var(--gutter); background: var(--surface-overlay); border-bottom: var(--border-w) solid var(--border-default); backdrop-filter: blur(8px); }
+.topbar .search { position: relative; width: 100%; max-width: 520px; }
+.topbar .search .input { padding-right: calc(var(--field-pad-x) + 2.4em); }
+.topbar kbd { position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); padding: 0 calc(var(--space-2) - 2px); border: var(--border-w) solid var(--border-default); border-radius: 5px; background: var(--bg-app); }
+
+/* --- page header (Vault PageHeader: back, h1, mono sub, actions) --- */
+.pagehead { flex: none; display: flex; align-items: center; gap: var(--space-3); height: var(--topbar-h); padding: 0 var(--gutter); background: var(--surface-overlay); border-bottom: var(--border-w) solid var(--border-default); backdrop-filter: blur(8px); }
+.pagehead h1 { margin: 0; flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--text-title); font-weight: var(--weight-heading); letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pagehead .sub { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+.pagehead .sep { width: var(--border-w); height: var(--control-h-sm); background: var(--border-default); }
+
+/* --- page head: title + one-line sub, filters right-aligned (Vault list head) --- */
+.head { flex: none; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--gutter) var(--space-3); }
+.head .t { flex: 1; min-width: 0; }
+.head h1 { margin: 0; font-family: var(--font-display); font-size: calc(var(--text-title) + 2px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head p { margin: 2px 0 0; font-size: var(--text-caption); color: var(--text-secondary); }
+.head .acts { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.fsel { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h); padding: 0 var(--space-3); border: var(--border-w) solid var(--border-mid); border-radius: var(--radius-btn); background: var(--surface-card); color: var(--text-primary); font-size: var(--text-small); cursor: pointer; box-shadow: var(--shadow-card); white-space: nowrap; }
+.fsel svg { color: var(--text-tertiary); }
+.fsel .chev { margin-left: var(--space-1); color: var(--text-tertiary); }
+.fsel.on { border-color: color-mix(in srgb, var(--blue-500) 50%, transparent); background: var(--blue-tint); }
+.vt { display: inline-flex; align-items: center; gap: 2px; height: var(--control-h); padding: 3px; border: var(--border-w) solid var(--border-default); border-radius: var(--radius-btn); background: var(--bg-well); }
+.vt button { width: calc(var(--control-h) - 4px); height: 100%; display: grid; place-items: center; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.vt button[aria-pressed="true"] { background: var(--surface-card); color: var(--text-primary); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--border-default); }
+.icobtn { width: var(--control-h); height: var(--control-h); display: grid; place-items: center; border: var(--border-w) solid var(--border-default); border-radius: var(--radius-btn); background: var(--surface-card); color: var(--text-secondary); cursor: pointer; box-shadow: var(--shadow-card); }
+
+/* --- the one white panel (Vault ListCard) --- */
+.panel { margin: 0 var(--gutter) var(--gutter); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-card); box-shadow: var(--shadow-card); overflow: hidden; }
+.panel > :last-child { margin-bottom: -1px; }
+#products .scroll, #lists .scroll { padding-top: 0; }
+
+/* --- status footer (Vault StatusBar) --- */
+.status { flex: none; display: flex; align-items: center; gap: var(--space-4); height: var(--status-h); padding: 0 var(--gutter); border-top: var(--border-w) solid var(--border-default); background: var(--surface-card); font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-secondary); }
+.status .grow { flex: 1; }
+
+/* --- buttons --- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--space-2) - 2px); height: var(--control-h); padding: 0 var(--space-3); font: 500 var(--text-control)/1 var(--font-body); border-radius: var(--radius-btn); border: var(--border-w) solid transparent; cursor: pointer; white-space: nowrap; color: var(--text-secondary); background: transparent; transition: background var(--ease-ui), border-color var(--ease-ui); }
+.btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+.btn.p { background: var(--blue-500); border-color: var(--blue-500); color: #fff; box-shadow: var(--shadow-card); }
+.btn.p:hover { background: var(--blue-600); }
+.btn.s { border-color: var(--border-mid); color: var(--text-primary); background: var(--surface-card); box-shadow: var(--shadow-card); }
+.btn.s:hover { border-color: var(--border-strong); background: var(--bg-app); }
+.btn.d { color: var(--red-500); }
+.btn.sm { height: var(--control-h-sm); padding: 0 var(--space-2); font-size: var(--text-small); }
+.btn.icon { width: var(--control-h); padding: 0; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn .kbd { font-family: var(--font-mono); font-size: var(--text-microlabel); color: inherit; opacity: .6; border: var(--border-w) solid currentColor; border-radius: 3px; padding: 0 3px; }
+.code { font-family: var(--font-mono); font-size: var(--text-data); color: var(--text-secondary); background: var(--bg-well); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-chip); padding: 0 calc(var(--space-2) - 2px); line-height: calc(var(--control-h-sm) - 6px); white-space: nowrap; }
+
+/* --- fields --- */
+.input { display: flex; align-items: center; gap: var(--space-2); width: 100%; height: var(--field-h); padding: 0 var(--field-pad-x); font: var(--text-body)/1 var(--font-body); color: var(--ink); background: var(--surface-sheet); border: var(--border-w) solid var(--border-mid); border-radius: var(--radius-input); outline: none; transition: border-color var(--ease-ui), box-shadow var(--ease-ui); }
+.input:hover { border-color: var(--border-strong); }
+.input:focus, .input.focus { border-color: var(--blue-500); box-shadow: var(--focus-ring); }
+.input.sm { height: var(--field-h-sm); padding: 0 var(--field-pad-x-sm); font-size: var(--text-small); }
+.input.bad { border-color: var(--red-500); }
+.input::placeholder { color: var(--text-faint); }
+.input.search { padding-left: calc(var(--field-pad-x) + 1.6em); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 1.1em; background-position: var(--field-pad-x) center; }
+textarea.input { height: auto; min-height: calc(var(--field-h) * 3); padding: calc(var(--field-pad-x) - 2px) var(--field-pad-x); line-height: var(--leading-body); resize: vertical; font-family: var(--font-body); }
+select.input { appearance: none; padding-right: calc(var(--field-pad-x) + 1.4em); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6b86' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 1em; background-position: right var(--field-pad-x) center; }
+.dot { display: inline-flex; align-items: center; gap: calc(var(--space-2) - 2px); white-space: nowrap; }
+.dot::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: var(--status-off); }
+.dot.ok::before { background: var(--status-ok); }
+.dot.warn::before { background: var(--status-warn); }
+.dot.bad::before { background: var(--status-bad); }
+.dot.info::before { background: var(--status-info); }
+.toggle { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--field-h); font-size: var(--text-body); color: var(--ink); }
+.toggle i { width: 2.4em; height: 1.35em; border-radius: var(--radius-pill); background: var(--border-strong); position: relative; }
+.toggle i::after { content: ''; position: absolute; top: .15em; left: .15em; width: 1.05em; height: 1.05em; border-radius: 50%; background: #fff; }
+.toggle.on i { background: var(--blue-500); }
+.toggle.on i::after { left: auto; right: .15em; }
+
+/* =====================================================================
+   6. GRID — new tokens (grid-design.md §5) + the Grid / menus / panels.
+   ===================================================================== */
+.cl-ds { --grid-row-h: var(--list-row-h); --grid-row-h-dense: 34px; --grid-head-h: var(--control-h); --grid-col-min: 72px; --grid-col-w: 160px; --grid-check-w: 36px; --grid-frozen-shadow: 8px 0 12px -10px rgba(10,18,36,.18); --grid-band: var(--bg-well); }
+html[data-mode="dark"] .cl-ds { --grid-frozen-shadow: 8px 0 12px -10px rgba(0,0,0,.6); }
+.cl-ds.cl-ds--compact { --grid-row-h-dense: 30px; --grid-check-w: 32px; }
+body[data-density="dense"] .cl-ds { --grid-row-h: var(--grid-row-h-dense); }
+
+/* page head: the view name is the title and the trigger */
+.head .vs { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 0 calc(var(--space-2) * -1); padding: 0 var(--space-2); height: var(--control-h-lg); border: 0; border-radius: var(--radius-btn); background: transparent; cursor: pointer; font-family: var(--font-display); font-size: calc(var(--text-title) + 2px); font-weight: 600; letter-spacing: -.02em; color: var(--text-primary); }
+.head .vs:hover, .head .vs[aria-expanded="true"] { background: var(--surface-hover); }
+.head .vs svg { color: var(--text-tertiary); width: .75em; height: .75em; }
+.head .tl { display: flex; align-items: center; gap: var(--space-3); }
+.head .mod { display: inline-flex; align-items: center; gap: var(--space-2); }
+.head .mod .btn { height: var(--control-h-sm); padding: 0 var(--space-2); font-size: var(--text-small); }
+.chip-mod { display: inline-flex; align-items: center; gap: calc(var(--space-2) - 2px); height: calc(var(--control-h-sm) - 4px); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--amber-tint); color: var(--amber-ink); font-size: var(--text-caption); font-weight: 500; }
+.chip-mod::before { content: ''; width: .5em; height: .5em; border-radius: 50%; background: var(--status-warn); }
+.btn .n { font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); }
+.fsel .n { font-family: var(--font-mono); font-size: var(--text-eyebrow); padding: 0 calc(var(--space-2) - 3px); border-radius: var(--radius-chip); background: var(--blue-500); color: #fff; }
+
+/* filter chips strip (only when there are filters) */
+.chips { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-lg); padding: 0 var(--gutter) var(--space-3); }
+.chip { display: inline-flex; align-items: center; gap: calc(var(--space-2) - 2px); height: var(--control-h-sm); padding: 0 calc(var(--space-2) - 2px) 0 var(--space-2); border: var(--border-w) solid var(--blue-tint-border); border-radius: var(--radius-pill); background: var(--blue-tint); color: var(--text-primary); font-size: var(--text-small); cursor: pointer; white-space: nowrap; }
+.chip b { font-weight: 500; }
+.chip .k { color: var(--text-secondary); }
+.chip .x { display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; color: var(--text-tertiary); }
+.chip .x:hover { background: var(--surface-card); color: var(--text-primary); }
+.chip.add { background: transparent; border-color: var(--border-mid); border-style: dashed; color: var(--text-secondary); }
+.chips .grow { flex: 1; }
+
+/* the grid */
+.gridwrap { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0 var(--gutter) var(--gutter); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-card); box-shadow: var(--shadow-card); overflow: hidden; }
+.gscroll { flex: 1; min-height: 0; overflow: auto; }
+.grid { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-table); table-layout: fixed; }
+.grid th, .grid td { padding: 0 var(--cell-pad-x); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: var(--border-w) solid var(--border-subtle); }
+.grid th { position: sticky; top: 0; z-index: 2; height: var(--grid-head-h); text-align: left; font: 500 var(--text-label)/1 var(--font-mono); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--text-tertiary); background: var(--bg-page); border-bottom-color: var(--border-default); }
+.grid th .h { display: flex; align-items: center; gap: calc(var(--space-2) - 2px); height: 100%; cursor: pointer; }
+.grid th .h .l { overflow: hidden; text-overflow: ellipsis; }
+.grid th .h .s { color: var(--blue-500); font-size: var(--text-caption); letter-spacing: 0; }
+.grid th .h .s sup { font-size: 8px; vertical-align: top; }
+.grid th .h .f { width: .45em; height: .45em; border-radius: 50%; background: var(--blue-500); flex: none; }
+.grid th .h .m { margin-left: auto; width: 1.4em; height: 1.4em; display: grid; place-items: center; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-tertiary); opacity: 0; cursor: pointer; flex: none; }
+.grid th:hover .h .m, .grid th .h .m[aria-expanded="true"] { opacity: 1; }
+.grid th .h .m:hover { background: var(--surface-hover); color: var(--text-primary); }
+.grid th .rz { position: absolute; top: 0; right: -3px; width: 6px; height: 100%; cursor: col-resize; z-index: 3; }
+.grid th .rz:hover, .grid th .rz.on { background: linear-gradient(to right, transparent 2px, var(--blue-500) 2px, var(--blue-500) 4px, transparent 4px); }
+.grid th { position: sticky; }
+.grid td { height: var(--grid-row-h); color: var(--text-secondary); line-height: var(--leading-ui); }
+.grid td.k { font-family: var(--font-mono); font-size: var(--text-data); color: var(--ink); }
+.grid td.t { color: var(--ink); font-weight: 500; }
+.grid td.r, .grid th.r { text-align: right; }
+.grid td.r .h { justify-content: flex-end; }
+.grid td.num { font-family: var(--font-mono); font-size: var(--text-data); font-variant-numeric: tabular-nums; }
+.grid tbody tr { cursor: pointer; }
+.grid tbody tr:hover td { background: var(--surface-hover); }
+.grid tbody tr.sel td { background: var(--blue-tint); }
+.grid tbody tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--blue-500); }
+/* frozen: selection column + first column */
+.grid .fz { position: sticky; z-index: 1; background: var(--surface-card); }
+.grid th.fz { z-index: 3; background: var(--bg-page); }
+.grid .fz.c0 { left: 0; width: var(--grid-check-w); padding: 0; text-align: center; }
+.grid .fz.c1 { left: var(--grid-check-w); }
+.grid .fz.c1.edge { box-shadow: var(--grid-frozen-shadow); }
+.grid tbody tr:hover td.fz { background: var(--surface-hover); }
+.grid tbody tr.sel td.fz { background: var(--blue-tint); }
+/* skeleton cells for columns still loading from the server */
+.grid td .sk { display: inline-block; width: 70%; height: .8em; border-radius: var(--radius-chip); background: linear-gradient(90deg, var(--bg-well) 25%, var(--border-default) 50%, var(--bg-well) 75%); background-size: 200% 100%; animation: cl-shimmer 1.4s linear infinite; }
+@keyframes cl-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+/* checkbox (new DS primitive) */
+.cb { display: inline-grid; place-items: center; width: 16px; height: 16px; border: var(--border-w) solid var(--border-strong); border-radius: 4px; background: var(--surface-card); color: #fff; vertical-align: middle; cursor: pointer; transition: background var(--ease-ui), border-color var(--ease-ui); }
+.cb svg { width: 11px; height: 11px; opacity: 0; }
+.cb.on { background: var(--blue-500); border-color: var(--blue-500); }
+.cb.on svg { opacity: 1; }
+.cb.mix { background: var(--blue-500); border-color: var(--blue-500); }
+.cb.mix::after { content: ''; width: 8px; height: 2px; background: #fff; border-radius: 1px; }
+tr:hover .cb { border-color: var(--blue-500); }
+/* group band rows (optional grouping, collapsed by default) */
+.grid tr.band td { background: var(--grid-band); color: var(--text-primary); font-weight: 500; height: calc(var(--grid-row-h) - 4px); }
+
+/* bulk bar floats over the bottom of the panel */
+.bulk { position: absolute; left: 50%; bottom: var(--space-4); transform: translateX(-50%); z-index: 5; display: none; align-items: center; gap: var(--space-2); height: calc(var(--control-h-lg) + 8px); padding: 0 var(--space-2) 0 var(--space-4); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-card); box-shadow: var(--shadow-pop); white-space: nowrap; }
+.bulk .cnt { font-weight: 600; color: var(--text-primary); }
+.bulk .all { color: var(--blue-on-dark); font-size: var(--text-small); cursor: pointer; }
+.bulk .sep { width: var(--border-w); height: var(--control-h-sm); background: var(--border-default); margin: 0 var(--space-1); }
+body[data-show="bulk"] .bulk { display: flex; }
+body:not([data-show="bulk"]) .grid tr.sel td { background: inherit; }
+body:not([data-show="bulk"]) .grid tr.sel .cb { background: var(--surface-card); border-color: var(--border-strong); }
+body:not([data-show="bulk"]) .grid tr.sel .cb svg { opacity: 0; }
+body:not([data-show="bulk"]) .grid th .cb.mix { background: var(--surface-card); border-color: var(--border-strong); }
+body:not([data-show="bulk"]) .grid th .cb.mix::after { display: none; }
+
+/* popovers: view switcher + column menu (DS Menu) */
+.pop { position: absolute; z-index: 20; display: none; flex-direction: column; background: var(--surface-card); border: var(--border-w) solid var(--border-default); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop); padding: var(--space-1); font-size: var(--text-control); }
+.pop .ey { padding: var(--space-2) var(--space-2) var(--space-1); }
+.pop .mi { display: flex; align-items: center; gap: var(--space-2); padding: var(--menu-pad-dense); border-radius: var(--radius-chip); cursor: pointer; color: var(--ink); white-space: nowrap; }
+.pop .mi:hover { background: var(--surface-hover); }
+.pop .mi .tick { width: 1.1em; color: var(--blue-500); text-align: center; flex: none; }
+.pop .mi .star { width: 1.1em; color: var(--amber-500); text-align: center; flex: none; }
+.pop .mi .cnt { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.pop .mi .cnt.z { color: var(--text-faint); }
+.pop .mi .more { width: 1.4em; height: 1.4em; display: grid; place-items: center; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-tertiary); opacity: 0; cursor: pointer; margin-left: var(--space-1); }
+.pop .mi:hover .more { opacity: 1; }
+.pop .mi .moddot { width: .5em; height: .5em; border-radius: 50%; background: var(--status-warn); flex: none; }
+.pop .mi.on { background: var(--surface-hover); }
+.pop .mi .av { margin-left: var(--space-1); }
+.pop .mi .ks { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-label); color: var(--text-faint); }
+.pop .mi .ky { font-family: var(--font-mono); font-size: var(--text-microlabel); color: var(--text-tertiary); border: var(--border-w) solid var(--border-default); border-radius: 3px; padding: 0 3px; margin-left: var(--space-1); }
+.pop hr { border: 0; border-top: var(--border-w) solid var(--border-subtle); margin: var(--space-1) 0; }
+.pop .mf { display: flex; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-1); border-top: var(--border-w) solid var(--border-subtle); margin-top: var(--space-1); font-family: var(--font-mono); font-size: var(--text-label); color: var(--text-faint); }
+.pop .mf .grow { flex: 1; }
+.pop .srch { padding: var(--space-1); }
+#viewpop { top: calc(var(--topbar-h) + var(--space-4) + var(--control-h-lg)); left: var(--gutter); width: 320px; }
+body[data-show="views"] #viewpop { display: flex; }
+#colpop { top: calc(var(--grid-head-h) + 4px); left: calc(var(--grid-check-w) + 140px + 320px); width: 300px; }
+body[data-show="filter"] #colpop { display: flex; }
+#colpop .opt { display: flex; align-items: center; gap: var(--space-2); padding: var(--menu-pad-dense); border-radius: var(--radius-chip); cursor: pointer; color: var(--ink); }
+#colpop .opt:hover { background: var(--surface-hover); }
+#colpop .opt .cnt { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+#colpop .fa { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-2) var(--space-1); }
+#colpop .fa .grow { flex: 1; }
+.grid th .h .m[aria-expanded="true"] { opacity: 1; background: var(--surface-hover); color: var(--text-primary); }
+body[data-show="filter"] #th-supplier .m { opacity: 1; background: var(--surface-hover); color: var(--text-primary); }
+
+/* edit columns: a Drawer overlay (360) over the panel */
+.drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 360px; background: var(--surface-card); border-left: var(--border-w) solid var(--border-default); box-shadow: var(--shadow-pop); z-index: 30; display: none; flex-direction: column; }
+body[data-show="columns"] .drawer { display: flex; }
+.drawer header { display: flex; align-items: center; gap: var(--space-2); height: var(--topbar-h); padding: 0 var(--space-4); border-bottom: var(--border-w) solid var(--border-default); font-weight: 600; font-family: var(--font-display); letter-spacing: -.01em; flex: none; }
+.drawer header .grow { flex: 1; }
+.drawer .body { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3) var(--space-3) var(--space-4); font-size: var(--text-small); }
+.drawer .sec { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-2) var(--space-1); }
+.drawer .sec .grow { flex: 1; }
+.drawer .sec a { font-size: var(--text-caption); color: var(--blue-on-dark); cursor: pointer; }
+.crow { display: flex; align-items: center; gap: var(--space-2); height: calc(var(--list-row-h) - 4px); padding: 0 var(--space-2); border-radius: var(--radius-chip); color: var(--ink); }
+.crow:hover { background: var(--surface-hover); }
+.crow .dh { color: var(--text-faint); cursor: grab; width: 1em; text-align: center; letter-spacing: -2px; }
+.crow .lk { color: var(--text-faint); font-size: var(--text-caption); }
+.crow .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crow .nm span { color: var(--text-faint); font-family: var(--font-mono); font-size: var(--text-label); margin-left: var(--space-2); }
+.crow .w { font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.crow.drag { background: var(--surface-card); box-shadow: var(--shadow-pop); opacity: .85; }
+.crow.ins { box-shadow: 0 -2px 0 var(--blue-500); border-radius: 0; }
+.grow2 { display: flex; align-items: center; gap: var(--space-2); height: calc(var(--list-row-h) - 4px); padding: 0 var(--space-2); border-radius: var(--radius-chip); cursor: pointer; color: var(--ink); font-weight: 500; }
+.grow2:hover { background: var(--surface-hover); }
+.grow2 .ch { color: var(--text-tertiary); width: 1em; transition: transform var(--ease-ui); }
+.grow2.open .ch { transform: rotate(90deg); }
+.grow2 .cnt { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-eyebrow); color: var(--text-tertiary); }
+.frow2 { display: flex; align-items: center; gap: var(--space-2); height: calc(var(--list-row-h) - 6px); padding: 0 var(--space-2) 0 calc(var(--space-2) + 1.5em); border-radius: var(--radius-chip); cursor: pointer; color: var(--ink); }
+.frow2:hover { background: var(--surface-hover); }
+.frow2 .ty { font-family: var(--font-mono); font-size: var(--text-microlabel); color: var(--text-tertiary); border: var(--border-w) solid var(--border-default); border-radius: 3px; padding: 0 4px; }
+.frow2 .cd { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-label); color: var(--text-faint); }
+.frow2 .pl { color: var(--blue-500); opacity: 0; }
+.frow2:hover .pl { opacity: 1; }
+.frow2.in { color: var(--text-faint); }
+.frow2.in .pl { opacity: 1; color: var(--text-faint); }
+
+/* status line: pagination inside */
+.status .pg { display: inline-flex; align-items: center; gap: var(--space-1); }
+.status .pg button { width: calc(var(--status-h) - 6px); height: calc(var(--status-h) - 6px); display: grid; place-items: center; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.status .pg button:hover { background: var(--surface-hover); color: var(--text-primary); }
+.status .pg button[disabled] { opacity: .35; cursor: default; }
+.status select { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+
+@media (max-width: 980px) { .side { display: none; } }
+</style>
+</head>
+<body data-show="bulk" data-density="default">
+
+<div class="cl-ds cl-ds--compact app" id="root">
+
+  <!-- ============ SIDEBAR (DS Sidebar tone="dark") — as pim-mockup.html ============ -->
+  <nav class="side cl-sidebar--dark" aria-label="Sections">
+    <button class="collapse" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar · Ctrl+B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m11 7-5 5 5 5M18 7l-5 5 5 5"/></svg></button>
+    <div class="top">
+      <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.4V12m0 0-5.2 4m5.2-4 5.2 4"/></svg></span>CLANE <span class="prod">PIM</span></div>
+      <button class="org" aria-label="Switch company: Zeus Packaging (UK)"><span class="tile">Z</span><span class="n"><b>Zeus Packaging (UK)</b><span>Owner · 3 companies</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button>
+      <button class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New product</button>
+      <div class="nav">
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Products<span class="c">10,819</span></button>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m12.5 7.5 4 4"/></svg>Drafts<span class="c">4</span></button>
+        <button class="row" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Submitted<span class="c">212</span></button>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.3 4.3 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 4.3a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></svg>Needs attention<span class="c amber">14</span></button>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M12 11v7m0 0-3-3m3 3 3-3"/></svg>Import<span class="c z">0</span></button>
+        <span class="ey">Master data</span>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Lists<span class="c">41</span></button>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="14" y="17" width="7" height="4" rx="1"/><path d="M6.5 8v11h7.5M6.5 12.5H14"/></svg>Category tree<span class="c">1,312</span></button>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Families<span class="c">12</span></button>
+        <button class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Channels<span class="c">3</span></button>
+      </div>
+      <div class="mock" aria-label="Mockup controls">
+        <span class="ey">Mockup · show</span>
+        <span class="seg" id="showsw"><button data-s="bulk" aria-pressed="true">Selection</button><button data-s="views">Views</button><button data-s="columns">Columns</button><button data-s="filter">Filter</button></span>
+        <span class="ey">Mockup · rows</span>
+        <span class="seg" id="densw"><button data-d="default" aria-pressed="true">Default</button><button data-d="dense">Dense</button></span>
+        <span class="ey">Mockup · theme</span>
+        <span class="seg" id="themesw"><button data-t="light" aria-pressed="true">Light</button><button data-t="dark">Dark</button></span>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="user" aria-label="Account menu: Barbara Concannon"><span class="av">BC</span><span class="n"><b>Barbara Concannon</b><span>barbara.c@zeus.ie</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--text-tertiary)"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button>
+      <span class="by">by Clane AI Labs</span>
+    </div>
+  </nav>
+
+  <div class="main">
+    <section class="view" id="products" aria-label="Products" style="display:flex; flex-direction:column; flex:1; min-height:0; position:relative">
+
+      <!-- SearchBar: quick find -->
+      <div class="topbar"><div class="search"><input class="input sm search" aria-label="Search products" placeholder="Search 10,819 products"><kbd>/</kbd></div></div>
+
+      <!-- PageHead: the view name is the title (ViewSwitcher trigger); modified state; actions right -->
+      <div class="head">
+        <div class="t">
+          <div class="tl">
+            <button class="vs" id="vsbtn" aria-haspopup="menu" aria-expanded="false">Submitted <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <span class="mod"><span class="chip-mod">Modified</span><button class="btn s">Save</button><button class="btn">Save as new</button><button class="btn">Reset</button></span>
+          </div>
+          <p>212 products · Zeus Packaging (UK) · sorted by Updated, Stock code</p>
+        </div>
+        <div class="acts">
+          <button class="fsel on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter <span class="n">3</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="fsel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M4 5v14" opacity=".4"/></svg>Group · None<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="btn s" id="colsbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Columns <span class="n">9</span></button>
+          <span class="vt" role="group" aria-label="Density">
+            <button data-d="default" aria-pressed="true" title="Default rows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            <button data-d="dense" title="Dense rows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5h16M4 9.5h16M4 13.5h16M4 17.5h16"/></svg></button>
+          </span>
+          <button class="icobtn" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+        </div>
+      </div>
+
+      <!-- FilterChips: only when the view has filters -->
+      <div class="chips" aria-label="Filters">
+        <span class="chip"><span class="k">Stage</span><b>Submitted</b><span class="x" role="button" aria-label="Remove">×</span></span>
+        <span class="chip"><span class="k">Supplier</span><b>Huhtamaki +1</b><span class="x" role="button" aria-label="Remove">×</span></span>
+        <span class="chip"><span class="k">Updated</span><b>last 30 days</b><span class="x" role="button" aria-label="Remove">×</span></span>
+        <span class="chip add">+ Filter</span>
+        <button class="btn sm">Clear all</button>
+        <span class="grow"></span>
+        <button class="btn sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 15 2 2 4-4"/></svg>Edit filters</button>
+      </div>
+
+      <!-- ViewSwitcher popover -->
+      <div class="pop" id="viewpop" role="menu" aria-label="Views">
+        <div class="srch"><input class="input sm search" placeholder="Find a view"></div>
+        <span class="ey">System</span>
+        <div class="mi"><span class="tick"></span>All products<span class="cnt">10,819</span><button class="more" aria-label="Options">⋯</button></div>
+        <div class="mi"><span class="tick"></span>Drafts<span class="cnt">4</span><button class="more" aria-label="Options">⋯</button></div>
+        <div class="mi on"><span class="tick">✓</span>Submitted<span class="moddot" title="Modified"></span><span class="cnt">212</span><button class="more" aria-label="Options">⋯</button></div>
+        <div class="mi"><span class="tick"></span>Needs attention<span class="cnt">14</span><button class="more" aria-label="Options">⋯</button></div>
+        <span class="ey">Shared</span>
+        <div class="mi"><span class="tick"></span>Huhtamaki hot cups<span class="av v" style="margin-left:4px">AJ</span><span class="cnt">1,204</span><button class="more" aria-label="Options">⋯</button></div>
+        <div class="mi"><span class="tick"></span>Missing barcodes (QA)<span class="av p" style="margin-left:4px">SW</span><span class="cnt">88</span><button class="more" aria-label="Options">⋯</button></div>
+        <span class="ey">Mine</span>
+        <div class="mi"><span class="star">★</span>My Polpack drafts<span class="cnt">12</span><button class="more" aria-label="Options">⋯</button></div>
+        <div class="mi"><span class="tick"></span>Compostables review<span class="cnt z">—</span><button class="more" aria-label="Options">⋯</button></div>
+        <hr>
+        <div class="mi" style="color: var(--blue-on-dark)">+ Save as new view</div>
+        <div class="mi">Manage views…</div>
+        <div class="mf"><span>↑↓ move</span><span>Enter open</span><span>★ default</span><span class="grow"></span><span>8 views</span></div>
+      </div>
+
+      <!-- the Grid inside the panel -->
+      <div class="gridwrap">
+        <div class="gscroll">
+          <table class="grid" role="grid" aria-label="Products" aria-rowcount="212">
+            <colgroup><col style="width: var(--grid-check-w)"><col style="width:140px"><col style="width:320px"><col style="width:160px"><col style="width:150px"><col style="width:110px"><col style="width:110px"><col style="width:140px"><col style="width:150px"><col style="width:100px"></colgroup>
+            <thead>
+              <tr>
+                <th class="fz c0"><span class="cb mix" role="checkbox" aria-checked="mixed" aria-label="Select page"></span></th>
+                <th class="fz c1 edge"><div class="h"><span class="l">Stock code</span><span class="s">↑<sup>2</sup></span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th><div class="h"><span class="l">Description</span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th id="th-supplier"><div class="h"><span class="l">Supplier</span><span class="f" title="Filtered"></span><button class="m" aria-label="Column menu" aria-expanded="false">▾</button></div><span class="rz"></span></th>
+                <th><div class="h"><span class="l">Registration</span><span class="f" title="Filtered"></span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th><div class="h"><span class="l">Checks</span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th class="r"><div class="h"><span class="l">Pack size</span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th><div class="h"><span class="l">Barcode</span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th><div class="h"><span class="l">Buyer</span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+                <th class="r"><div class="h"><span class="l">Updated</span><span class="s">↓</span><span class="f" title="Filtered"></span><button class="m" aria-label="Column menu">▾</button></div><span class="rz"></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="sel cur"><td class="fz c0"><span class="cb on" role="checkbox" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP007114</td><td class="t">Agora single walled hot cup, 8oz</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot warn">3 tips</span></td><td class="r num">1,000</td><td class="num">5397054311234</td><td>Adam Jones</td><td class="r num faint">31 Oct</td></tr>
+              <tr class="sel"><td class="fz c0"><span class="cb on" role="checkbox" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP007118</td><td class="t">Agora single walled hot cup, 12oz</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num">1,000</td><td class="num">5397054311241</td><td>Adam Jones</td><td class="r num faint">31 Oct</td></tr>
+              <tr class="sel"><td class="fz c0"><span class="cb on" role="checkbox" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP007121</td><td class="t">Agora double walled hot cup, 12oz, kraft</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num">500</td><td class="num">5397054311258</td><td>Adam Jones</td><td class="r num faint">30 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP005506</td><td class="t">Bagasse clamshell 9", compostable</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot bad">1 to fix</span></td><td class="r num">200</td><td class="num">5397054305506</td><td>Barbara Concannon</td><td class="r num faint">22 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP005510</td><td class="t">Bagasse clamshell 6", compostable</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num">500</td><td class="num">5397054305513</td><td>Barbara Concannon</td><td class="r num faint">22 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP006140</td><td class="t">Wooden cutlery set, kraft sleeve</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num">250</td><td class="num">5397054306145</td><td>Adam Jones</td><td class="r num faint">21 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP004471</td><td class="t">Greaseproof paper sheets 250 × 375mm</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num">1,000</td><td class="num">5397054304479</td><td>Adam Jones</td><td class="r num faint">20 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP007130</td><td class="t">PS hot cup sip lid, 90mm, white</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot warn">1 tip</span></td><td class="r num">1,000</td><td class="num">5397054307135</td><td>Adam Jones</td><td class="r num faint">19 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP005522</td><td class="t">Bagasse 3-compartment tray, 10"</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num">200</td><td class="num">5397054305520</td><td>Barbara Concannon</td><td class="r num faint">18 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP006152</td><td class="t">Wooden fork, 160mm</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num"><span class="sk"></span></td><td><span class="sk"></span></td><td>Adam Jones</td><td class="r num faint">17 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP006153</td><td class="t">Wooden knife, 160mm</td><td>Vegware</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num"><span class="sk"></span></td><td><span class="sk"></span></td><td>Adam Jones</td><td class="r num faint">17 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP007201</td><td class="t">Paper straw 8mm, black, wrapped</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num"><span class="sk"></span></td><td><span class="sk"></span></td><td>Barbara Concannon</td><td class="r num faint">15 Oct</td></tr>
+              <tr><td class="fz c0"><span class="cb" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></td><td class="fz c1 edge k">ZP007202</td><td class="t">Paper straw 6mm, kraft, wrapped</td><td>Huhtamaki</td><td><span class="dot info">Submitted</span></td><td><span class="dot ok">Ready</span></td><td class="r num"><span class="sk"></span></td><td><span class="sk"></span></td><td>Barbara Concannon</td><td class="r num faint">15 Oct</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ColumnMenu for "Supplier" (select type) -->
+        <div class="pop" id="colpop" role="menu" aria-label="Supplier column">
+          <div class="mi">Sort A → Z</div>
+          <div class="mi">Sort Z → A</div>
+          <div class="mi">Add as secondary sort<span class="ky">⇧ click</span></div>
+          <hr>
+          <span class="ey">Filter · is any of</span>
+          <div class="srch"><input class="input sm search" placeholder="Find a supplier" value=""></div>
+          <div class="opt"><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Huhtamaki<span class="cnt">1,204</span></div>
+          <div class="opt"><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Vegware<span class="cnt">612</span></div>
+          <div class="opt"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>Dart<span class="cnt">388</span></div>
+          <div class="opt"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>Polpack<span class="cnt">131</span></div>
+          <div class="opt"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>Smurfit Kappa<span class="cnt">97</span></div>
+          <div class="opt faint"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>(empty)<span class="cnt">2,882</span></div>
+          <div class="fa"><span class="tiny faint">2 of 61 · <a>Select all</a> · <a>Clear</a></span><span class="grow"></span><button class="btn sm">Clear</button><button class="btn p sm">Apply</button></div>
+          <hr>
+          <div class="mi">Group by Supplier</div>
+          <div class="mi">Freeze up to here</div>
+          <div class="mi">Hide column</div>
+          <div class="mi">Edit columns…</div>
+        </div>
+
+        <!-- BulkBar -->
+        <div class="bulk" role="toolbar" aria-label="Selected products">
+          <span class="cnt">3 selected</span><span class="all">Select all 212 matching</span>
+          <span class="sep"></span>
+          <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m12.5 7.5 4 4"/></svg>Bulk edit</button>
+          <button class="btn">Move stage ▾</button>
+          <button class="btn">Export ▾</button>
+          <button class="btn icon" aria-label="More">⋯</button>
+          <span class="sep"></span>
+          <button class="btn icon" aria-label="Clear selection">×</button>
+        </div>
+
+        <!-- ColumnsPanel: Drawer overlay -->
+        <aside class="drawer" aria-label="Edit columns">
+          <header>Edit columns<span class="grow"></span><span class="tiny muted" style="font-family: var(--font-body); font-weight: 400">9 of 252</span><button class="btn icon" id="drawerclose" aria-label="Close">×</button></header>
+          <div class="body">
+            <input class="input sm search" placeholder="Find a field by name or code">
+            <div class="sec"><span class="ey">Shown · 9</span><span class="grow"></span><a>Reset to saved</a></div>
+            <div class="crow"><span class="lk" title="Frozen key column">🔒</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Stock code<span>stockcode</span></span><span class="w">140</span></div>
+            <div class="crow"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Description<span>description</span></span><span class="w">320</span></div>
+            <div class="crow"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Supplier<span>supplieraccount</span></span><span class="w">160</span></div>
+            <div class="crow drag"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Registration<span>zeus_status</span></span><span class="w">150</span></div>
+            <div class="crow ins"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Checks<span>checks</span></span><span class="w">110</span></div>
+            <div class="crow"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Pack size<span>packsize</span></span><span class="w">110</span></div>
+            <div class="crow"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Barcode<span>zeusbarcode</span></span><span class="w">140</span></div>
+            <div class="crow"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Buyer<span>salesperson</span></span><span class="w">150</span></div>
+            <div class="crow"><span class="dh">⋮⋮</span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="nm">Updated<span>updated_at</span></span><span class="w">100</span></div>
+            <div class="sec"><span class="ey">Add · by attribute group</span></div>
+            <div class="grow2"><span class="ch">›</span>General<span class="cnt">11</span></div>
+            <div class="grow2"><span class="ch">›</span>Classification<span class="cnt">24</span></div>
+            <div class="grow2 open"><span class="ch">›</span>Supplier<span class="cnt">18</span></div>
+            <div class="frow2 in"><span class="pl">✓</span>Supplier<span class="ty">select</span><span class="cd">supplieraccount</span></div>
+            <div class="frow2"><span class="pl">+</span>Supplier stock code<span class="ty">text</span><span class="cd">supplierstockcode</span></div>
+            <div class="frow2"><span class="pl">+</span>Lead time (days)<span class="ty">number</span><span class="cd">leadtime</span></div>
+            <div class="frow2"><span class="pl">+</span>Country of origin<span class="ty">select</span><span class="cd">countryoforigin</span></div>
+            <div class="frow2"><span class="pl">+</span>Preferred supplier<span class="ty">yes/no</span><span class="cd">preferredsupplier</span></div>
+            <div class="grow2"><span class="ch">›</span>Logistics<span class="cnt">31</span></div>
+            <div class="grow2"><span class="ch">›</span>Pricing<span class="cnt">22</span></div>
+            <div class="grow2"><span class="ch">›</span>Compliance<span class="cnt">27</span></div>
+            <div class="grow2"><span class="ch">›</span>Packaging<span class="cnt">19</span></div>
+            <div class="grow2"><span class="ch">›</span>Sustainability<span class="cnt">14</span></div>
+            <div class="grow2"><span class="ch">›</span>Web shop (Agora)<span class="cnt">38</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- StatusLine with Pagination -->
+      <div class="status">
+        <span class="dot ok">Synced with Dynamics 09:41</span>
+        <span class="pg"><button aria-label="Previous page" disabled>‹</button><span>1–100 of 212</span><button aria-label="Next page">›</button><select aria-label="Page size"><option>100 per page</option><option>50</option><option>250</option></select></span>
+        <span id="st-sel">3 selected</span>
+        <span class="grow"></span>
+        <span>↑↓ move · Space select · ⇧ range · Enter opens · / search</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const press = (group, attr, fn) => group.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of group.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+  fn(b.dataset[attr]);
+});
+const showState = (s) => {
+  document.body.dataset.show = s;
+  document.getElementById('vsbtn').setAttribute('aria-expanded', s === 'views');
+  document.querySelector('#th-supplier .m').setAttribute('aria-expanded', s === 'filter');
+  document.getElementById('st-sel').style.display = s === 'bulk' ? '' : 'none';
+};
+press(document.getElementById('showsw'), 's', showState);
+press(document.getElementById('densw'), 'd', (d) => { document.body.dataset.density = d; for (const b of document.querySelectorAll('.vt button')) b.setAttribute('aria-pressed', b.dataset.d === d); });
+press(document.getElementById('themesw'), 't', (t) => { document.documentElement.dataset.mode = t; });
+document.querySelector('.vt').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) document.getElementById('densw').querySelector(`[data-d="${b.dataset.d}"]`).click(); });
+document.getElementById('vsbtn').onclick = () => document.getElementById('showsw').querySelector(`[data-s="${document.body.dataset.show === 'views' ? 'bulk' : 'views'}"]`).click();
+document.getElementById('colsbtn').onclick = () => document.getElementById('showsw').querySelector('[data-s="columns"]').click();
+document.getElementById('drawerclose').onclick = () => document.getElementById('showsw').querySelector('[data-s="bulk"]').click();
+document.querySelector('#th-supplier .m').onclick = () => document.getElementById('showsw').querySelector(`[data-s="${document.body.dataset.show === 'filter' ? 'bulk' : 'filter'}"]`).click();
+document.querySelector('.grid tbody').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr'); if (!tr) return;
+  if (e.target.closest('.cb')) { tr.classList.toggle('sel'); const n = document.querySelectorAll('.grid tr.sel').length; document.querySelector('.bulk .cnt').textContent = n + ' selected'; document.getElementById('st-sel').textContent = n + ' selected'; if (document.body.dataset.show !== 'bulk') showState('bulk'); return; }
+  for (const r of tr.parentElement.children) r.classList.toggle('cur', r === tr);
+});
+document.querySelector('.grid thead .cb').onclick = () => { const all = [...document.querySelectorAll('.grid tbody tr')]; const on = all.every((r) => r.classList.contains('sel')); for (const r of all) r.classList.toggle('sel', !on); document.querySelector('.bulk .cnt').textContent = (on ? 0 : all.length) + ' selected'; };
+showState('bulk');
+</script>
+</body>
+</html>

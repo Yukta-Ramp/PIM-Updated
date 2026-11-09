@@ -1,0 +1,382 @@
+{
+  "zeus_product": [
+    {
+      "code": "identity",
+      "title": "Identity",
+      "columns": 1,
+      "fields": [
+        "sku",
+        "name",
+        "url_key",
+        "id",
+        "prodidv2",
+        "productcode",
+        "uniquestockcode",
+        "zeusbarcode",
+        "innerbarcode"
+      ]
+    },
+    {
+      "code": "descriptions-and-seo",
+      "title": "Descriptions and SEO",
+      "columns": 1,
+      "fields": [
+        "short_description",
+        "description",
+        "locallanguagedescription",
+        "meta_title",
+        "meta_description",
+        "is_ai_enriched"
+      ]
+    },
+    {
+      "code": "classification",
+      "title": "Classification",
+      "columns": 2,
+      "fields": [
+        "categories",
+        "category",
+        "zeus_category",
+        "productcategory",
+        "productgroup",
+        "productsubgroup",
+        "application",
+        "zeus_application",
+        "zeus_brand",
+        "zeus_color",
+        "materialtype",
+        "composability",
+        "stockdepartment",
+        "choicestockdepartment",
+        "web_webcategory",
+        "web_webopenitem"
+      ]
+    },
+    {
+      "code": "supplier-and-buying",
+      "title": "Supplier and buying",
+      "columns": 2,
+      "fields": [
+        "supplieraccount",
+        "supplieraccountnumber",
+        "supplierproductcode",
+        "supplierstockcode",
+        "supplierbarcode",
+        "supplierlocation",
+        "buyer",
+        "salesperson",
+        "categorymanager",
+        "salesrepresentative",
+        "leadperiod",
+        "zeusentity"
+      ]
+    },
+    {
+      "code": "product-dimensions",
+      "title": "Product dimensions and weight",
+      "columns": 2,
+      "fields": [
+        "productdimensionl",
+        "productlengthdimension",
+        "productdimensionw",
+        "productwidthdimension",
+        "productdimensionh",
+        "productheightdimension",
+        "productdimensions",
+        "shape",
+        "thickness",
+        "thickunit",
+        "productthicknessunit",
+        "productweight",
+        "zeus_capacity",
+        "umvolume"
+      ]
+    },
+    {
+      "code": "storage-and-shelf-life",
+      "title": "Storage and shelf life",
+      "columns": 2,
+      "fields": [
+        "web_shelflifemon",
+        "web_shelflifeunit",
+        "web_storagecondition",
+        "web_temperature"
+      ]
+    },
+    {
+      "code": "packaging-and-units",
+      "title": "Packaging and units",
+      "columns": 2,
+      "fields": [
+        "packagingtype",
+        "zp_attribute_packagingtype_v2",
+        "packagingtypeumdescription",
+        "erpbaseumshortdescription",
+        "stockunit",
+        "sellingunit",
+        "unitsperinner",
+        "innerspercase",
+        "unitspercase",
+        "casequantity",
+        "casediml",
+        "casedimw",
+        "casedimh",
+        "volumebaseum",
+        "netmass",
+        "grossweight"
+      ]
+    },
+    {
+      "code": "packaging-materials",
+      "title": "Packaging materials",
+      "columns": 2,
+      "fields": [
+        "packaging_primary_material",
+        "packaging_primary_materialbreakdown",
+        "packaging_primary_virginorrecycled",
+        "packaging_primary_disposal",
+        "packaging_primary_dimensions",
+        "packaging_primary_packagingunitweight",
+        "packaging_secondary_material",
+        "packaging_secondary_materialbreakdown",
+        "packaging_secondaryvirginorrecycled",
+        "packaging_secondary_disposal",
+        "packaging_secondary_dimensions",
+        "packaging_secondary_packagingunitweight",
+        "packaging_tertiary_material",
+        "packaging_tertiary_materialbreakdown",
+        "packaging_tertiaryvirginorrecycled",
+        "packaging_tertiary_disposal",
+        "packaging_tertiary_dimensions",
+        "packaging_tertiary_packagingunitweight"
+      ]
+    },
+    {
+      "code": "palletisation",
+      "title": "Palletisation",
+      "columns": 2,
+      "fields": [
+        "web_pallettype",
+        "palletquantity",
+        "quantityperlayer",
+        "layerquantity",
+        "palletheight",
+        "palletgrossweight"
+      ]
+    },
+    {
+      "code": "compliance-and-certifications",
+      "title": "Compliance and certifications",
+      "columns": 2,
+      "fields": [
+        "fcmfoodcontactmaterial",
+        "web_foodallergens",
+        "supsingleuseplastic",
+        "affectedbysup",
+        "eudrinscope",
+        "complywitheudr",
+        "web_complywitheutr",
+        "web_complywitherga",
+        "disrequired",
+        "productspecialattribute",
+        "cautionstatement",
+        "productclaims",
+        "applicablelegislations",
+        "zeus_certifications",
+        "web_fscacertified",
+        "web_fscmcertified",
+        "web_sellingasfsc",
+        "web_brccertified",
+        "web_spacertified",
+        "web_tricertified"
+      ]
+    },
+    {
+      "code": "sustainability",
+      "title": "Sustainability",
+      "columns": 2,
+      "fields": [
+        "materialbreakdownsummary",
+        "materialbreakdown_detail",
+        "web_recycledpercentage",
+        "co2footprintkg",
+        "web_enviornmentalbreakdown",
+        "web_enviornmentalbreakdownothers",
+        "web_technicallyrecycledinireland",
+        "web_acceptedinthemixeddryrecyclablerepak",
+        "productionprocess"
+      ]
+    },
+    {
+      "code": "trade-and-customs",
+      "title": "Trade and customs",
+      "columns": 2,
+      "fields": [
+        "countryoforigin",
+        "factorylocation",
+        "portoforigin",
+        "portoforigincity",
+        "secondaryport",
+        "modeoftransport_v2",
+        "deliveryterms",
+        "natureoftransaction",
+        "intrastatcommcode",
+        "othercommoditycode",
+        "excludefromntrastate"
+      ]
+    },
+    {
+      "code": "stock-levels",
+      "title": "Stock levels",
+      "columns": 2,
+      "fields": [
+        "minimumstock",
+        "maximumstock",
+        "recorderlevel"
+      ]
+    },
+    {
+      "code": "documents",
+      "title": "Documents",
+      "columns": 2,
+      "fields": [
+        "productinfosheet",
+        "specificationsheeturl",
+        "infosheetimagefile",
+        "canvasapp",
+        "infosheetrevno",
+        "infosheetrevreason",
+        "revisiondate",
+        "specsheetgeneratingsince",
+        "lastreviewdate",
+        "nextreviewdate",
+        "sharepointfolder",
+        "sharepointfiles"
+      ]
+    },
+    {
+      "code": "web-shop-listing",
+      "title": "Web shop listing",
+      "columns": 2,
+      "fields": [
+        "web_name",
+        "web_visible",
+        "web_publishdate",
+        "web_onsale",
+        "web_defaultvariant",
+        "web_hasserialnumber",
+        "web_limitoneperorder",
+        "web_preorderunavailable",
+        "web_categorypath",
+        "web_hideincategories",
+        "web_usecanonicalurl",
+        "web_canonicaloverride",
+        "web_customfieldcf_available_categories",
+        "web_customfieldcf_delivery_options",
+        "web_customfieldcf_specification_url",
+        "web_availableforcustomprint"
+      ]
+    },
+    {
+      "code": "web-shop-usage-features",
+      "title": "Web shop usage features",
+      "columns": 2,
+      "fields": [
+        "web_hotfoodfriendly",
+        "web_microovenfriendly",
+        "web_coldfoodliquids",
+        "web_colduse",
+        "web_freezersafe",
+        "web_holdliquids",
+        "web_machinewashable"
+      ]
+    },
+    {
+      "code": "web-shop-customisation",
+      "title": "Web shop customisation options",
+      "columns": 2,
+      "fields": [
+        "web_customisation1label",
+        "web_customisation1type",
+        "web_customisation1modifiertype",
+        "web_customisation1listtype",
+        "web_customisation1placeholder",
+        "web_customisation1value",
+        "web_customisation1values1name",
+        "web_customisation1values2name",
+        "web_customisation1values3name",
+        "web_customisation1extrasdefault",
+        "web_customisation1extrasmandatory",
+        "web_customisation1extrasvisibility",
+        "web_customisation1extrasconditionsfield",
+        "web_customisation1extrasonceperaddtobasket",
+        "web_customisation1extrasmin",
+        "web_customisation1extrasmax",
+        "web_customisation1extrasstep",
+        "web_customisation1extrasmaxlength",
+        "web_customisation1extraspattern",
+        "web_customisation1extrasmaxnumberoffiles"
+      ]
+    },
+    {
+      "code": "web-shop-tabbed-content",
+      "title": "Web shop tabbed content",
+      "columns": 1,
+      "fields": [
+        "web_tabbedcontent1name",
+        "web_tabbedcontent1type",
+        "web_tabbedcontent1content",
+        "web_tabbedcontent2name",
+        "web_tabbedcontent2type",
+        "web_tabbedcontent2content",
+        "web_tabbedcontent3name",
+        "web_tabbedcontent3type",
+        "web_tabbedcontent3content",
+        "web_tabbedcontent4name",
+        "web_tabbedcontent4type",
+        "web_tabbedcontent4content",
+        "web_tabbedcontent5name",
+        "web_tabbedcontent5type",
+        "web_tabbedcontent5content"
+      ]
+    },
+    {
+      "code": "web-shop-images",
+      "title": "Web shop images",
+      "columns": 2,
+      "fields": [
+        "web_image1",
+        "web_image2",
+        "web_image3",
+        "web_image4",
+        "web_image5",
+        "web_image6"
+      ]
+    },
+    {
+      "code": "web-shop-tags",
+      "title": "Web shop tags",
+      "columns": 2,
+      "fields": [
+        "web_tag1",
+        "web_tag2",
+        "web_tag3",
+        "web_tag4",
+        "web_tag5",
+        "web_tag6",
+        "web_tag7"
+      ]
+    },
+    {
+      "code": "media",
+      "title": "Media",
+      "columns": 2,
+      "fields": [
+        "highresolutionpic1",
+        "highresolutionpic2",
+        "highresolutionpic3",
+        "highresolutionpic4"
+      ]
+    }
+  ]
+}

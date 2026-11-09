@@ -1,0 +1,402 @@
+[
+  {
+    "sku": "ZP007114",
+    "web": true,
+    "fields": 103,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007115",
+    "web": true,
+    "fields": 105,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007116",
+    "web": true,
+    "fields": 101,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007117",
+    "web": true,
+    "fields": 99,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007118",
+    "web": true,
+    "fields": 108,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007119",
+    "web": true,
+    "fields": 104,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007120",
+    "web": true,
+    "fields": 103,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007121",
+    "web": true,
+    "fields": 102,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007122",
+    "web": true,
+    "fields": 104,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007123",
+    "web": true,
+    "fields": 103,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007124",
+    "web": true,
+    "fields": 103,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007125",
+    "web": true,
+    "fields": 103,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007126",
+    "web": true,
+    "fields": 102,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007127",
+    "web": true,
+    "fields": 104,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007128",
+    "web": true,
+    "fields": 104,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007129",
+    "web": true,
+    "fields": 104,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007130",
+    "web": true,
+    "fields": 101,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007131",
+    "web": true,
+    "fields": 100,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007132",
+    "web": true,
+    "fields": 104,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007133",
+    "web": true,
+    "fields": 105,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007134",
+    "web": true,
+    "fields": 98,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007135",
+    "web": true,
+    "fields": 100,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007136",
+    "web": true,
+    "fields": 103,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007137",
+    "web": true,
+    "fields": 102,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "ZP007138",
+    "web": true,
+    "fields": 105,
+    "category": null,
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "35STD50",
+    "web": false,
+    "fields": 82,
+    "category": "z3_dispenser_f82d68",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "108811",
+    "web": false,
+    "fields": 78,
+    "category": "z3_beverages_syrups_622eb6",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "108813",
+    "web": false,
+    "fields": 78,
+    "category": "z3_beverages_syrups_622eb6",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "108809",
+    "web": false,
+    "fields": 78,
+    "category": "z3_beverages_syrups_622eb6",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "108747",
+    "web": false,
+    "fields": 83,
+    "category": "z3_beverages_syrups_622eb6",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "424661",
+    "web": false,
+    "fields": 71,
+    "category": "z3_others_fc1032",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "2900039",
+    "web": false,
+    "fields": 82,
+    "category": "z3_boxes_9e8e09",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "2900038",
+    "web": false,
+    "fields": 82,
+    "category": "z3_boxes_9e8e09",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "00021C",
+    "web": false,
+    "fields": 106,
+    "category": "z3_accessories_0784df",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "25XCCOPF",
+    "web": false,
+    "fields": 117,
+    "category": "z3_handle_bags_2ed6da",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "108744",
+    "web": false,
+    "fields": 109,
+    "category": "z3_others_fc1032",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "29P260BARR",
+    "web": false,
+    "fields": 117,
+    "category": "z3_handle_bags_2ed6da",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "04CSB1CK",
+    "web": false,
+    "fields": 112,
+    "category": "z3_hinged_lid_99f1ed",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "103446YE",
+    "web": false,
+    "fields": 93,
+    "category": "z3_others_fc1032",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "178-02-91-95-2052",
+    "web": false,
+    "fields": 99,
+    "category": "z3_bottles_e1467d",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "15TAB164A",
+    "web": false,
+    "fields": 95,
+    "category": "z3_bottles_e1467d",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "1033500D",
+    "web": false,
+    "fields": 95,
+    "category": "z3_others_fc1032",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "15TAB032A",
+    "web": false,
+    "fields": 93,
+    "category": "z3_bottles_e1467d",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "15TAB090A",
+    "web": false,
+    "fields": 95,
+    "category": "z3_bottles_e1467d",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "5MILE12",
+    "web": false,
+    "fields": 98,
+    "category": "z3_others_fc1032",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "30PUL49348",
+    "web": false,
+    "fields": 96,
+    "category": "z3_compartments_4d1f42",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "20SQU500M",
+    "web": false,
+    "fields": 105,
+    "category": "z3_bottles_e1467d",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "1780291952052",
+    "web": false,
+    "fields": 93,
+    "category": "z3_bottles_e1467d",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "7514100",
+    "web": false,
+    "fields": 108,
+    "category": "z3_others_fc1032",
+    "media": [],
+    "ok": true
+  },
+  {
+    "sku": "7513254",
+    "web": false,
+    "fields": 112,
+    "category": "z3_washroom_6dd0ee",
+    "media": [],
+    "ok": true
+  }
+]

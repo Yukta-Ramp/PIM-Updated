@@ -1,0 +1,3465 @@
+{
+  "fields": [
+    {
+      "source": "zp_product.cr31c_category",
+      "name": "Category",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "category",
+      "type": "select",
+      "label": "Category",
+      "group": "zeus_classification",
+      "lookup": "rit_productcategory",
+      "title": "rit_name"
+    },
+    {
+      "source": "zp_product.cr744_erpbaseumshortdescription",
+      "name": "ERP Base UM short description",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "erpbaseumshortdescription",
+      "type": "select",
+      "label": "ERP Base UM short description",
+      "group": "logistics",
+      "lookup": "cr744_productuommaster",
+      "title": "cr744_name"
+    },
+    {
+      "source": "zp_product.cr744_packagingtype",
+      "name": "Packaging Type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packagingtype",
+      "type": "text",
+      "label": "Packaging Type",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.rit_othercommoditycode",
+      "name": "Other Commodity Code",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "othercommoditycode",
+      "type": "text",
+      "label": "Other Commodity Code",
+      "group": "zeus_trade"
+    },
+    {
+      "source": "zp_product.zc_application",
+      "name": "Application",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "application",
+      "type": "select",
+      "label": "Application",
+      "group": "zeus_classification",
+      "lookup": "rit_productapplication",
+      "title": "rit_name"
+    },
+    {
+      "source": "zp_product.zc_category",
+      "name": "Category",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "zeus_category",
+      "type": "select",
+      "label": "Category",
+      "group": "zeus_classification",
+      "lookup": "zp_productcategory",
+      "title": "zp_name"
+    },
+    {
+      "source": "zp_product.zc_choicestockdepartment",
+      "name": "Stock Department",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "choicestockdepartment",
+      "type": "select",
+      "label": "Stock Department",
+      "group": "zeus_classification",
+      "options": [
+        {
+          "value": 489730000,
+          "code": "agri",
+          "label": "Agri"
+        },
+        {
+          "value": 489730001,
+          "code": "aldar",
+          "label": "Aldar"
+        },
+        {
+          "value": 489730002,
+          "code": "belfast",
+          "label": "Belfast"
+        },
+        {
+          "value": 489730003,
+          "code": "essentials",
+          "label": "Essentials"
+        },
+        {
+          "value": 489730004,
+          "code": "foodservice",
+          "label": "Foodservice"
+        },
+        {
+          "value": 489730005,
+          "code": "hardware",
+          "label": "Hardware"
+        },
+        {
+          "value": 489730006,
+          "code": "industrial",
+          "label": "Industrial"
+        },
+        {
+          "value": 489730007,
+          "code": "jhamiltons",
+          "label": "JHamiltons"
+        },
+        {
+          "value": 489730008,
+          "code": "jjotooles",
+          "label": "JJOTooles"
+        },
+        {
+          "value": 489730009,
+          "code": "mclernon",
+          "label": "McLernon"
+        },
+        {
+          "value": 489730010,
+          "code": "packcentre",
+          "label": "PackCentre"
+        },
+        {
+          "value": 489730011,
+          "code": "services",
+          "label": "Services"
+        },
+        {
+          "value": 489730012,
+          "code": "limerick",
+          "label": " Limerick"
+        },
+        {
+          "value": 489730013,
+          "code": "rawmaterial",
+          "label": "RawMaterial"
+        },
+        {
+          "value": 489730014,
+          "code": "production",
+          "label": "Production"
+        },
+        {
+          "value": 489730015,
+          "code": "sparepart",
+          "label": "SparePart"
+        },
+        {
+          "value": 489730016,
+          "code": "promo",
+          "label": "Promo"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zc_classgroup",
+      "name": "Class Group",
+      "dynamicsType": "Lookup",
+      "kind": "category",
+      "level": 1,
+      "lookup": "rit_productclassgroup"
+    },
+    {
+      "source": "zp_product.zc_co2footprintkg",
+      "name": " CO2 Footprint/Kg",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "co2footprintkg",
+      "type": "text",
+      "validation": "decimal",
+      "label": " CO2 Footprint/Kg",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zc_division",
+      "name": "Division",
+      "dynamicsType": "Lookup",
+      "kind": "category",
+      "level": 0,
+      "lookup": "rit_divisionmaster"
+    },
+    {
+      "source": "zp_product.zc_eudrinscope",
+      "name": "EUDR In Scope",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "eudrinscope",
+      "type": "boolean",
+      "label": "EUDR In Scope",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zc_fcmfoodcontactmaterial",
+      "name": "FCM (Food contact Material)",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "fcmfoodcontactmaterial",
+      "type": "boolean",
+      "label": "FCM (Food contact Material)",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zc_is_ai_enriched",
+      "name": "Is AI Enriched",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "is_ai_enriched",
+      "type": "boolean",
+      "label": "Is AI Enriched",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zc_locallanguagedescription",
+      "name": "Local language description",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "locallanguagedescription",
+      "type": "text",
+      "label": "Local language description",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zc_materialbreakdownsummary",
+      "name": "Material Breakdown Summary",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "materialbreakdownsummary",
+      "type": "text",
+      "label": "Material Breakdown Summary",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zc_materialtype",
+      "name": "Material Type",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "materialtype",
+      "type": "select",
+      "label": "Material Type",
+      "group": "zeus_classification",
+      "lookup": "rit_productmaterialtype",
+      "title": "rit_name"
+    },
+    {
+      "source": "zp_product.zc_newcategory",
+      "name": "Category",
+      "dynamicsType": "Lookup",
+      "kind": "category",
+      "level": 2,
+      "lookup": "rit_productcategory"
+    },
+    {
+      "source": "zp_product.zc_packagingtypeumdescription",
+      "name": "Packaging type (UM description)",
+      "dynamicsType": "Memo",
+      "kind": "value",
+      "code": "packagingtypeumdescription",
+      "type": "textarea",
+      "label": "Packaging type (UM description)",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zc_productspecialattribute",
+      "name": "Product special attribute",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "productspecialattribute",
+      "type": "select",
+      "label": "Product special attribute",
+      "group": "zeus_compliance",
+      "options": [
+        {
+          "value": 489730000,
+          "code": "manual_use",
+          "label": "MANUAL USE"
+        },
+        {
+          "value": 489730001,
+          "code": "folded",
+          "label": "FOLDED"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zc_productthicknessunit",
+      "name": "Unit",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "productthicknessunit",
+      "type": "select",
+      "label": "Unit",
+      "group": "logistics",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "m",
+          "label": "m"
+        },
+        {
+          "value": 128700001,
+          "code": "mm",
+          "label": "mm"
+        },
+        {
+          "value": 128700002,
+          "code": "cm",
+          "label": "cm"
+        },
+        {
+          "value": 128700003,
+          "code": "dm",
+          "label": "dm"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zc_specsheetgeneratingsince",
+      "name": "specsheetgeneratingsince",
+      "dynamicsType": "DateTime",
+      "kind": "value",
+      "code": "specsheetgeneratingsince",
+      "type": "date",
+      "label": "specsheetgeneratingsince",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zc_subcategory",
+      "name": "Sub-Category ",
+      "dynamicsType": "Lookup",
+      "kind": "category",
+      "level": 3,
+      "lookup": "rit_productsubcategory"
+    },
+    {
+      "source": "zp_product.zc_supplieraccountnumber",
+      "name": "Supplier account number",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "supplieraccountnumber",
+      "type": "text",
+      "label": "Supplier account number",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zc_supplierproductcode",
+      "name": "Supplier product code",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "supplierproductcode",
+      "type": "text",
+      "label": "Supplier product code",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zc_supsingleuseplastic",
+      "name": "SUP (Single Use Plastic) ",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "supsingleuseplastic",
+      "type": "boolean",
+      "label": "SUP (Single Use Plastic) ",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zc_thickunit",
+      "name": "Unit",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "thickunit",
+      "type": "select",
+      "label": "Unit",
+      "group": "logistics",
+      "options": [
+        {
+          "value": 489730000,
+          "code": "mm",
+          "label": "mm"
+        },
+        {
+          "value": 489730001,
+          "code": "gsm",
+          "label": "gsm"
+        },
+        {
+          "value": 489730002,
+          "code": "microns",
+          "label": "microns"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zc_uniquestockcode",
+      "name": "Unique Stock Code",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "uniquestockcode",
+      "type": "text",
+      "label": "Unique Stock Code",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zc_volumebaseum",
+      "name": "Volume (Base UM - M³)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "volumebaseum",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Volume (Base UM - M³)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_affectedbysup",
+      "name": "Affected by Sup",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "affectedbysup",
+      "type": "boolean",
+      "label": "Affected by Sup",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_attribute_applicablelegislations",
+      "name": "Applicable Legislations and ARA",
+      "dynamicsType": "Memo",
+      "kind": "value",
+      "code": "applicablelegislations",
+      "type": "textarea",
+      "label": "Applicable Legislations and ARA",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_attribute_application",
+      "name": "Application",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "zeus_application",
+      "type": "text",
+      "label": "Application",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_attribute_brand",
+      "name": "Brand",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "zeus_brand",
+      "type": "text",
+      "label": "Brand",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_attribute_capacity",
+      "name": "Capacity",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "zeus_capacity",
+      "type": "text",
+      "label": "Capacity",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_casedimh",
+      "name": "Case Dim H (MM)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "casedimh",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Case Dim H (MM)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_casediml",
+      "name": "Case Dim L (MM)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "casediml",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Case Dim L (MM)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_casedimw",
+      "name": "Case Dim W (MM)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "casedimw",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Case Dim W (MM)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_casequantity",
+      "name": "Case Quantity",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "casequantity",
+      "type": "text",
+      "validation": "number",
+      "label": "Case Quantity",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_certifications",
+      "name": "Certifications",
+      "dynamicsType": "Virtual",
+      "kind": "choice",
+      "code": "zeus_certifications",
+      "type": "multiselect",
+      "label": "Certifications",
+      "group": "zeus_compliance",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "brc",
+          "label": "BRC"
+        },
+        {
+          "value": 128700001,
+          "code": "iso",
+          "label": "ISO"
+        },
+        {
+          "value": 128700002,
+          "code": "fsc",
+          "label": "FSC"
+        },
+        {
+          "value": 128700003,
+          "code": "pefc",
+          "label": "PEFC"
+        },
+        {
+          "value": 128700004,
+          "code": "fssc22000",
+          "label": "FSSC22000"
+        },
+        {
+          "value": 128700005,
+          "code": "ifs",
+          "label": "IFS"
+        },
+        {
+          "value": 128700006,
+          "code": "rainforest_alliance",
+          "label": "Rainforest Alliance"
+        },
+        {
+          "value": 128700007,
+          "code": "sedex",
+          "label": "Sedex"
+        },
+        {
+          "value": 128700008,
+          "code": "iscc",
+          "label": "ISCC"
+        },
+        {
+          "value": 489730001,
+          "code": "pfas",
+          "label": "PFAS"
+        },
+        {
+          "value": 489730002,
+          "code": "ppwr",
+          "label": "PPWR"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_attribute_color",
+      "name": "Color",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "zeus_color",
+      "type": "text",
+      "label": "Color",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_attribute_countryoforigin",
+      "name": "Country of Origin",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "countryoforigin",
+      "type": "select",
+      "label": "Country of Origin",
+      "group": "zeus_trade",
+      "lookup": "cr31c_rit_portalorigincountry",
+      "title": "cr31c_name"
+    },
+    {
+      "source": "zp_product.zp_attribute_disrequired",
+      "name": "DIS Required",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "disrequired",
+      "type": "select",
+      "label": "DIS Required",
+      "group": "zeus_compliance",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "no_dis_required",
+          "label": "No DIS Required"
+        },
+        {
+          "value": 128700001,
+          "code": "1_dis_required",
+          "label": "1 DIS Required"
+        },
+        {
+          "value": 128700002,
+          "code": "2_dis_required",
+          "label": "2 DIS Required"
+        },
+        {
+          "value": 128700003,
+          "code": "3_dis_required",
+          "label": "3 DIS Required"
+        },
+        {
+          "value": 128700004,
+          "code": "4_dis_required",
+          "label": "4 DIS Required"
+        },
+        {
+          "value": 128700005,
+          "code": "5_dis_required",
+          "label": "5 DIS Required"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_attribute_factorylocation",
+      "name": "Factory Location",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "factorylocation",
+      "type": "select",
+      "label": "Factory Location",
+      "group": "zeus_trade",
+      "lookup": "cr31c_rit_portalorigincountry",
+      "title": "cr31c_name"
+    },
+    {
+      "source": "zp_product.zp_attribute_grossweight",
+      "name": "Gross Weight (KG)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "grossweight",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Gross Weight (KG)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_highresolutionpic1id",
+      "name": "",
+      "dynamicsType": "Uniqueidentifier",
+      "kind": "image",
+      "column": "zp_attribute_highresolutionpic1",
+      "code": "highresolutionpic1",
+      "type": "image",
+      "label": "High resolution picture 1",
+      "group": "media"
+    },
+    {
+      "source": "zp_product.zp_attribute_highresolutionpic2id",
+      "name": "",
+      "dynamicsType": "Uniqueidentifier",
+      "kind": "image",
+      "column": "zp_attribute_highresolutionpic2",
+      "code": "highresolutionpic2",
+      "type": "image",
+      "label": "High resolution picture 2",
+      "group": "media"
+    },
+    {
+      "source": "zp_product.zp_attribute_highresolutionpic3id",
+      "name": "",
+      "dynamicsType": "Uniqueidentifier",
+      "kind": "image",
+      "column": "zp_attribute_highresolutionpic3",
+      "code": "highresolutionpic3",
+      "type": "image",
+      "label": "High resolution picture 3",
+      "group": "media"
+    },
+    {
+      "source": "zp_product.zp_attribute_highresolutionpic4id",
+      "name": "",
+      "dynamicsType": "Uniqueidentifier",
+      "kind": "image",
+      "column": "zp_attribute_highresolutionpic4",
+      "code": "highresolutionpic4",
+      "type": "image",
+      "label": "High resolution picture 4",
+      "group": "media"
+    },
+    {
+      "source": "zp_product.zp_attribute_innerbarcode",
+      "name": "Inner Bar Code",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "innerbarcode",
+      "type": "text",
+      "label": "Inner Bar Code",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_innerspercase",
+      "name": "Inners Per  Case",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "innerspercase",
+      "type": "text",
+      "validation": "number",
+      "label": "Inners Per  Case",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_intrastatcommcode",
+      "name": "Intrastat/Commodity Code",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "intrastatcommcode",
+      "type": "select",
+      "label": "Intrastat/Commodity Code",
+      "group": "zeus_trade",
+      "lookup": "cr31c_vwportalcommoditycode",
+      "title": "cr31c_code"
+    },
+    {
+      "source": "zp_product.zp_attribute_layerquantity",
+      "name": "Layer Quantity",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "layerquantity",
+      "type": "text",
+      "validation": "number",
+      "label": "Layer Quantity",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_netmass",
+      "name": "Net weight (KG)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "netmass",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Net weight (KG)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_palletgrossweight",
+      "name": "Pallet Gross Weight (KG)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "palletgrossweight",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Pallet Gross Weight (KG)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_palletheight",
+      "name": "Pallet Height (MM)",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "palletheight",
+      "type": "text",
+      "validation": "number",
+      "label": "Pallet Height (MM)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_palletquantity",
+      "name": "Pallet Quantity",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "palletquantity",
+      "type": "text",
+      "validation": "number",
+      "label": "Pallet Quantity",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_portoforigin",
+      "name": "Port of Origin Country",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "portoforigin",
+      "type": "select",
+      "label": "Port of Origin Country",
+      "group": "zeus_trade",
+      "lookup": "cr31c_rit_portalorigincountry",
+      "title": "cr31c_name"
+    },
+    {
+      "source": "zp_product.zp_attribute_productdimensionh",
+      "name": "Product Dimension H",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "productdimensionh",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Product Dimension H",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_productdimensionl",
+      "name": "Product Dimension L",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "productdimensionl",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Product Dimension L",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_productdimensions",
+      "name": "Product Dimensions",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "productdimensions",
+      "type": "text",
+      "label": "Product Dimensions",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_productdimensionw",
+      "name": "Product Dimension W",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "productdimensionw",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Product Dimension W",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_productweight",
+      "name": "Product Weight (g)",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "productweight",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Product Weight (g)",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_quantityperlayer",
+      "name": "Quantity Per Layer",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "quantityperlayer",
+      "type": "text",
+      "validation": "number",
+      "label": "Quantity Per Layer",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_secondaryport",
+      "name": "Secondary Port",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "secondaryport",
+      "type": "text",
+      "label": "Secondary Port",
+      "group": "zeus_trade"
+    },
+    {
+      "source": "zp_product.zp_attribute_sellingunit",
+      "name": "Selling Unit",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "sellingunit",
+      "type": "text",
+      "label": "Selling Unit",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_shape",
+      "name": "Shape",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "shape",
+      "type": "text",
+      "label": "Shape",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_stockdepartment",
+      "name": "Stock Department",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "stockdepartment",
+      "type": "text",
+      "label": "Stock Department",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_attribute_stockunit",
+      "name": "Stock Unit",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "stockunit",
+      "type": "text",
+      "label": "Stock Unit",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_supplierbarcode",
+      "name": "Supplier Barcode",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "supplierbarcode",
+      "type": "text",
+      "label": "Supplier Barcode",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zp_attribute_thickness",
+      "name": "Thickness",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "thickness",
+      "type": "text",
+      "label": "Thickness",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_umvolume",
+      "name": "UM Volume",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "umvolume",
+      "type": "text",
+      "label": "UM Volume",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_unitspercase",
+      "name": "Units Per Case",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "unitspercase",
+      "type": "text",
+      "validation": "number",
+      "label": "Units Per Case",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_unitsperinner",
+      "name": "Units Per Inner",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "unitsperinner",
+      "type": "text",
+      "label": "Units Per Inner",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_attribute_zeusbarcode",
+      "name": "Zeus Barcode",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "zeusbarcode",
+      "type": "text",
+      "label": "Zeus Barcode",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zp_attriibute_excludefromntrastate",
+      "name": "Exclude From Intrastat",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "excludefromntrastate",
+      "type": "boolean",
+      "label": "Exclude From Intrastat",
+      "group": "zeus_trade"
+    },
+    {
+      "source": "zp_product.zp_buyer",
+      "name": "Buyer",
+      "dynamicsType": "Lookup",
+      "kind": "text-lookup",
+      "code": "buyer",
+      "type": "text",
+      "label": "Buyer",
+      "group": "zeus_supplier",
+      "note": "Name of the linked systemuser"
+    },
+    {
+      "source": "zp_product.zp_canvasapp",
+      "name": "Canvas App",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "canvasapp",
+      "type": "text",
+      "label": "Canvas App",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_categorymanager",
+      "name": "Category Manager",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "categorymanager",
+      "type": "text",
+      "label": "Category Manager",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zp_cautionstatement",
+      "name": "Caution Statement",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "cautionstatement",
+      "type": "text",
+      "label": "Caution Statement",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_complywitheudr",
+      "name": "Comply with EUDR",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "complywitheudr",
+      "type": "boolean",
+      "label": "Comply with EUDR",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_composability",
+      "name": "Composability",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "composability",
+      "type": "text",
+      "label": "Composability",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_deliveryterms",
+      "name": "Delivery Terms",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "deliveryterms",
+      "type": "select",
+      "label": "Delivery Terms",
+      "group": "zeus_trade",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "cfr_cost_and_freight",
+          "label": "CFR - Cost and Freight"
+        },
+        {
+          "value": 128700001,
+          "code": "cif_cost_insurance_freight",
+          "label": "CIF - Cost/Insurance/Freight"
+        },
+        {
+          "value": 128700002,
+          "code": "cip_carriage_insurance_paid_to",
+          "label": "CIP - Carriage Insurance Paid To"
+        },
+        {
+          "value": 128700003,
+          "code": "cpt_carriage_paid_to",
+          "label": "CPT - Carriage Paid To"
+        },
+        {
+          "value": 128700004,
+          "code": "exw_ex_works",
+          "label": "EXW - Ex Works"
+        },
+        {
+          "value": 128700005,
+          "code": "fas_free_alongside_ship",
+          "label": "FAS - Free alongside Ship"
+        },
+        {
+          "value": 128700006,
+          "code": "fca_free_carrier",
+          "label": "FCA - Free Carrier"
+        },
+        {
+          "value": 128700007,
+          "code": "fob_free_on_board",
+          "label": "FOB - Free on Board"
+        },
+        {
+          "value": 128700008,
+          "code": "others",
+          "label": "Others"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_id",
+      "name": "ID",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "id",
+      "type": "text",
+      "label": "ID",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zp_infosheetimagefile",
+      "name": "Info Sheet Image File",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "infosheetimagefile",
+      "type": "text",
+      "label": "Info Sheet Image File",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_infosheetrevno",
+      "name": "Info sheet Rev No",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "infosheetrevno",
+      "type": "text",
+      "label": "Info sheet Rev No",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_infosheetrevreason",
+      "name": "Info Sheet Rev Reason",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "infosheetrevreason",
+      "type": "text",
+      "label": "Info Sheet Rev Reason",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_lastreviewdate",
+      "name": "Last Review Date",
+      "dynamicsType": "DateTime",
+      "kind": "value",
+      "code": "lastreviewdate",
+      "type": "date",
+      "label": "Last Review Date",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_leadperiod",
+      "name": "Lead Period",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "leadperiod",
+      "type": "text",
+      "validation": "number",
+      "label": "Lead Period",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zp_maximumstock",
+      "name": "Maximum Stock",
+      "dynamicsType": "Double",
+      "kind": "value",
+      "code": "maximumstock",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Maximum Stock",
+      "group": "zeus_cost"
+    },
+    {
+      "source": "zp_product.zp_minimumstock",
+      "name": "Minimum Stock",
+      "dynamicsType": "Double",
+      "kind": "value",
+      "code": "minimumstock",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Minimum Stock",
+      "group": "zeus_cost"
+    },
+    {
+      "source": "zp_product.zp_modeoftransport_v2",
+      "name": "Mode of Transport",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "modeoftransport_v2",
+      "type": "select",
+      "label": "Mode of Transport",
+      "group": "zeus_trade",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "sea",
+          "label": "Sea"
+        },
+        {
+          "value": 128700001,
+          "code": "rail",
+          "label": "Rail"
+        },
+        {
+          "value": 128700002,
+          "code": "road",
+          "label": "Road"
+        },
+        {
+          "value": 128700003,
+          "code": "air",
+          "label": "Air"
+        },
+        {
+          "value": 128700004,
+          "code": "post",
+          "label": "Post"
+        },
+        {
+          "value": 128700005,
+          "code": "fixed_transport_install",
+          "label": "Fixed Transport Install"
+        },
+        {
+          "value": 128700006,
+          "code": "inland_waterway",
+          "label": "Inland Waterway"
+        },
+        {
+          "value": 128700007,
+          "code": "own_propulsion",
+          "label": "Own Propulsion"
+        },
+        {
+          "value": 128700008,
+          "code": "others",
+          "label": "Others"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_name",
+      "name": "Zeus Stock Code",
+      "dynamicsType": "String",
+      "kind": "standard",
+      "code": "sku"
+    },
+    {
+      "source": "zp_product.zp_natureoftransaction",
+      "name": "Nature of Transaction",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "natureoftransaction",
+      "type": "select",
+      "label": "Nature of Transaction",
+      "group": "zeus_trade",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "purchase",
+          "label": "Purchase"
+        },
+        {
+          "value": 128700001,
+          "code": "return",
+          "label": "Return"
+        },
+        {
+          "value": 128700002,
+          "code": "change_owner_no_comp",
+          "label": "Change Owner no Comp."
+        },
+        {
+          "value": 128700003,
+          "code": "process_repair",
+          "label": "Process/Repair"
+        },
+        {
+          "value": 128700004,
+          "code": "others",
+          "label": "Others"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_nextreviewdate",
+      "name": "Next Review Date",
+      "dynamicsType": "DateTime",
+      "kind": "value",
+      "code": "nextreviewdate",
+      "type": "date",
+      "label": "Next Review Date",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_packaging_primary_dimensions",
+      "name": "Primary Dimensions",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_primary_dimensions",
+      "type": "text",
+      "label": "Primary Dimensions",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_primary_disposal",
+      "name": "Disposal",
+      "dynamicsType": "Virtual",
+      "kind": "choice",
+      "code": "packaging_primary_disposal",
+      "type": "multiselect",
+      "label": "Disposal",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "recyclable",
+          "label": "Recyclable"
+        },
+        {
+          "value": 128700001,
+          "code": "reusable",
+          "label": "Reusable"
+        },
+        {
+          "value": 128700002,
+          "code": "compostable",
+          "label": "Compostable"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_packaging_primary_material",
+      "name": "Primary Material",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_primary_material",
+      "type": "text",
+      "label": "Primary Material",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_primary_materialbreakdown",
+      "name": "Primary Material Breakdown",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_primary_materialbreakdown",
+      "type": "text",
+      "label": "Primary Material Breakdown",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_primary_packagingunitweight",
+      "name": "Primary Packaging Unit Weight (g)",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_primary_packagingunitweight",
+      "type": "text",
+      "label": "Primary Packaging Unit Weight (g)",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_primary_virginorrecycled",
+      "name": "Primary Virgin or Recycled",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "packaging_primary_virginorrecycled",
+      "type": "select",
+      "label": "Primary Virgin or Recycled",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 911490000,
+          "code": "virgin",
+          "label": "Virgin"
+        },
+        {
+          "value": 911490001,
+          "code": "recycled",
+          "label": "Recycled"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_packaging_secondary_dimensions",
+      "name": "Secondary Dimensions",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_secondary_dimensions",
+      "type": "text",
+      "label": "Secondary Dimensions",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_secondary_disposal",
+      "name": "Disposal",
+      "dynamicsType": "Virtual",
+      "kind": "choice",
+      "code": "packaging_secondary_disposal",
+      "type": "multiselect",
+      "label": "Disposal",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "recyclable",
+          "label": "Recyclable"
+        },
+        {
+          "value": 128700001,
+          "code": "reusable",
+          "label": "Reusable"
+        },
+        {
+          "value": 128700002,
+          "code": "compostable",
+          "label": "Compostable"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_packaging_secondary_material",
+      "name": "Secondary Material",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_secondary_material",
+      "type": "text",
+      "label": "Secondary Material",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_secondary_materialbreakdown",
+      "name": "Secondary Material Breakdown",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_secondary_materialbreakdown",
+      "type": "text",
+      "label": "Secondary Material Breakdown",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_secondary_packagingunitweight",
+      "name": "Secondary Packaging Unit Weight (g)",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_secondary_packagingunitweight",
+      "type": "text",
+      "label": "Secondary Packaging Unit Weight (g)",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_secondaryvirginorrecycled",
+      "name": "Secondary Virgin or Recycled",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "packaging_secondaryvirginorrecycled",
+      "type": "select",
+      "label": "Secondary Virgin or Recycled",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 911490000,
+          "code": "virgin",
+          "label": "Virgin"
+        },
+        {
+          "value": 911490001,
+          "code": "recycled",
+          "label": "Recycled"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_packaging_tertiary_dimensions",
+      "name": "Tertiary Dimensions",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_tertiary_dimensions",
+      "type": "text",
+      "label": "Tertiary Dimensions",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_tertiary_disposal",
+      "name": "Disposal",
+      "dynamicsType": "Virtual",
+      "kind": "choice",
+      "code": "packaging_tertiary_disposal",
+      "type": "multiselect",
+      "label": "Disposal",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "recyclable",
+          "label": "Recyclable"
+        },
+        {
+          "value": 128700001,
+          "code": "reusable",
+          "label": "Reusable"
+        },
+        {
+          "value": 128700002,
+          "code": "compostable",
+          "label": "Compostable"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_packaging_tertiary_material",
+      "name": "Tertiary Material",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_tertiary_material",
+      "type": "text",
+      "label": "Tertiary Material",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_tertiary_materialbreakdown",
+      "name": "Tertiary Material Breakdown",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_tertiary_materialbreakdown",
+      "type": "text",
+      "label": "Tertiary Material Breakdown",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_tertiary_packagingunitweight",
+      "name": "Tertiary Packaging Unit Weight (g)",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "packaging_tertiary_packagingunitweight",
+      "type": "text",
+      "label": "Tertiary Packaging Unit Weight (g)",
+      "group": "zeus_packaging"
+    },
+    {
+      "source": "zp_product.zp_packaging_tertiaryvirginorrecycled",
+      "name": "Tertiary Virgin or Recycled",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "packaging_tertiaryvirginorrecycled",
+      "type": "select",
+      "label": "Tertiary Virgin or Recycled",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 911490000,
+          "code": "virgin",
+          "label": "Virgin"
+        },
+        {
+          "value": 911490001,
+          "code": "recycled",
+          "label": "Recycled"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_portoforigincity",
+      "name": "Port of Origin",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "portoforigincity",
+      "type": "text",
+      "label": "Port of Origin",
+      "group": "zeus_trade"
+    },
+    {
+      "source": "zp_product.zp_prodidv2",
+      "name": "Prod ID",
+      "dynamicsType": "Integer",
+      "kind": "value",
+      "code": "prodidv2",
+      "type": "text",
+      "validation": "number",
+      "label": "Prod ID",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zp_productcategory",
+      "name": "Product Category",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "productcategory",
+      "type": "select",
+      "label": "Product Category",
+      "group": "zeus_classification",
+      "lookup": "zp_productcategory",
+      "title": "zp_name"
+    },
+    {
+      "source": "zp_product.zp_productclaims",
+      "name": "Product Claims",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "productclaims",
+      "type": "text",
+      "label": "Product Claims",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_productcode",
+      "name": "Product Code",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "productcode",
+      "type": "text",
+      "label": "Product Code",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zp_productdescription",
+      "name": "Product Description",
+      "dynamicsType": "Memo",
+      "kind": "standard",
+      "code": "description"
+    },
+    {
+      "source": "zp_product.zp_productgroup",
+      "name": "Product Group",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "productgroup",
+      "type": "select",
+      "label": "Product Group",
+      "group": "zeus_classification",
+      "lookup": "zp_productgroup",
+      "title": "zp_name"
+    },
+    {
+      "source": "zp_product.zp_productheightdimension",
+      "name": "Unit",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "productheightdimension",
+      "type": "select",
+      "label": "Unit",
+      "group": "logistics",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "m",
+          "label": "m"
+        },
+        {
+          "value": 128700001,
+          "code": "mm",
+          "label": "mm"
+        },
+        {
+          "value": 128700002,
+          "code": "cm",
+          "label": "cm"
+        },
+        {
+          "value": 128700003,
+          "code": "dm",
+          "label": "dm"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_productinfosheet",
+      "name": "Product Info Sheet",
+      "dynamicsType": "Virtual",
+      "kind": "file",
+      "code": "productinfosheet",
+      "type": "file",
+      "label": "Product Info Sheet",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_productionprocess",
+      "name": "Production Process",
+      "dynamicsType": "Memo",
+      "kind": "value",
+      "code": "productionprocess",
+      "type": "textarea",
+      "label": "Production Process",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zp_productlengthdimension",
+      "name": "Unit",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "productlengthdimension",
+      "type": "select",
+      "label": "Unit",
+      "group": "logistics",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "m",
+          "label": "m"
+        },
+        {
+          "value": 128700001,
+          "code": "mm",
+          "label": "mm"
+        },
+        {
+          "value": 128700002,
+          "code": "cm",
+          "label": "cm"
+        },
+        {
+          "value": 128700003,
+          "code": "dm",
+          "label": "dm"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_productsubgroup",
+      "name": "Product Sub Group",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "productsubgroup",
+      "type": "select",
+      "label": "Product Sub Group",
+      "group": "zeus_classification",
+      "lookup": "zp_productsubgroup",
+      "title": "zp_name"
+    },
+    {
+      "source": "zp_product.zp_productwidthdimension",
+      "name": "Unit",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "productwidthdimension",
+      "type": "select",
+      "label": "Unit",
+      "group": "logistics",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "m",
+          "label": "m"
+        },
+        {
+          "value": 128700001,
+          "code": "mm",
+          "label": "mm"
+        },
+        {
+          "value": 128700002,
+          "code": "cm",
+          "label": "cm"
+        },
+        {
+          "value": 128700003,
+          "code": "dm",
+          "label": "dm"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_recorderlevel",
+      "name": "Recorder Level",
+      "dynamicsType": "Double",
+      "kind": "value",
+      "code": "recorderlevel",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Recorder Level",
+      "group": "zeus_cost"
+    },
+    {
+      "source": "zp_product.zp_revisiondate",
+      "name": "Revision Date",
+      "dynamicsType": "DateTime",
+      "kind": "value",
+      "code": "revisiondate",
+      "type": "date",
+      "label": "Revision Date",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_salesperson",
+      "name": "Buyer",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "salesperson",
+      "type": "select",
+      "label": "Buyer",
+      "group": "zeus_supplier",
+      "lookup": "cr31c_rit_vwportalbuyer",
+      "title": "cr31c_name"
+    },
+    {
+      "source": "zp_product.zp_salesrepresentative",
+      "name": "Sales Representative",
+      "dynamicsType": "Lookup",
+      "kind": "text-lookup",
+      "code": "salesrepresentative",
+      "type": "text",
+      "label": "Sales Representative",
+      "group": "zeus_supplier",
+      "note": "Name of the linked systemuser"
+    },
+    {
+      "source": "zp_product.zp_sharepointfiles",
+      "name": "Sharepoint Files",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "sharepointfiles",
+      "type": "text",
+      "label": "Sharepoint Files",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_sharepointfolder",
+      "name": "SharePoint Folder",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "sharepointfolder",
+      "type": "text",
+      "label": "SharePoint Folder",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_specificationsheeturl",
+      "name": "Specification Sheet URL",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "specificationsheeturl",
+      "type": "text",
+      "label": "Specification Sheet URL",
+      "group": "zeus_documents"
+    },
+    {
+      "source": "zp_product.zp_status",
+      "name": "Status",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "zeus_status",
+      "type": "select",
+      "label": "Status",
+      "group": "general",
+      "options": [
+        {
+          "value": 128700004,
+          "code": "submitted",
+          "label": "Submitted"
+        },
+        {
+          "value": 128700000,
+          "code": "draft",
+          "label": "Draft"
+        },
+        {
+          "value": 128700001,
+          "code": "buyer_reviewing",
+          "label": "Buyer Reviewing"
+        },
+        {
+          "value": 128700002,
+          "code": "qa_reviewing",
+          "label": "QA Reviewing"
+        },
+        {
+          "value": 128700003,
+          "code": "erp_upload",
+          "label": "ERP Upload"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_stocklongdescription",
+      "name": "Stock Long Description",
+      "dynamicsType": "String",
+      "kind": "standard",
+      "code": "short_description"
+    },
+    {
+      "source": "zp_product.zp_stockshortdescription",
+      "name": "Stock Short Description",
+      "dynamicsType": "String",
+      "kind": "standard",
+      "code": "name"
+    },
+    {
+      "source": "zp_product.zp_supplieraccount",
+      "name": "Supplier Account",
+      "dynamicsType": "Lookup",
+      "kind": "text-lookup",
+      "code": "supplieraccount",
+      "type": "text",
+      "label": "Supplier Account",
+      "group": "zeus_supplier",
+      "note": "Name of the linked account"
+    },
+    {
+      "source": "zp_product.zp_supplierlocation",
+      "name": "Supplier Location",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "supplierlocation",
+      "type": "text",
+      "label": "Supplier Location",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zp_supplierstockcode",
+      "name": "Supplier Stock Code",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "supplierstockcode",
+      "type": "text",
+      "label": "Supplier Stock Code",
+      "group": "zeus_supplier"
+    },
+    {
+      "source": "zp_product.zp_web_acceptedinthemixeddryrecyclablerepak",
+      "name": "Accepted In The Mixed Dry Recyclable - REPAK",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_acceptedinthemixeddryrecyclablerepak",
+      "type": "boolean",
+      "label": "Accepted In The Mixed Dry Recyclable - REPAK",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zp_web_brccertified",
+      "name": "BRC Certified",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_brccertified",
+      "type": "boolean",
+      "label": "BRC Certified",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_complywitherga",
+      "name": "Comply with ERGA",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_complywitherga",
+      "type": "boolean",
+      "label": "Comply with ERGA",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_complywitheutr",
+      "name": "Comply with EUTR",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_complywitheutr",
+      "type": "boolean",
+      "label": "Comply with EUTR",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_enviornmentalbreakdown",
+      "name": "Enviornmental Breakdown",
+      "dynamicsType": "Virtual",
+      "kind": "choice",
+      "code": "web_enviornmentalbreakdown",
+      "type": "multiselect",
+      "label": "Enviornmental Breakdown",
+      "group": "sustainability",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "biodegradable",
+          "label": "Biodegradable"
+        },
+        {
+          "value": 128700004,
+          "code": "land_fill",
+          "label": "Land fill"
+        },
+        {
+          "value": 128700001,
+          "code": "compostable",
+          "label": "Compostable"
+        },
+        {
+          "value": 128700005,
+          "code": "recyclable",
+          "label": "Recyclable"
+        },
+        {
+          "value": 128700006,
+          "code": "reusable",
+          "label": "Reusable"
+        },
+        {
+          "value": 128700007,
+          "code": "others",
+          "label": "Others"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_web_enviornmentalbreakdownothers",
+      "name": "Enviornmental Breakdown others",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_enviornmentalbreakdownothers",
+      "type": "text",
+      "label": "Enviornmental Breakdown others",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zp_web_foodallergens",
+      "name": "Food Allergens",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_foodallergens",
+      "type": "boolean",
+      "label": "Food Allergens",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_fscacertified",
+      "name": "FSCA Certified",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_fscacertified",
+      "type": "boolean",
+      "label": "FSCA Certified",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_fscmcertified",
+      "name": "FSCM Certified",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_fscmcertified",
+      "type": "boolean",
+      "label": "FSCM Certified",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_machinewashable",
+      "name": "Machine Washable",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_machinewashable",
+      "type": "boolean",
+      "label": "Machine Washable",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zp_web_microovenfriendly",
+      "name": "Microwave/Oven Friendly?",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_microovenfriendly",
+      "type": "boolean",
+      "label": "Microwave/Oven Friendly?",
+      "group": "general"
+    },
+    {
+      "source": "zp_product.zp_web_pallettype",
+      "name": "Pallet Type",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "web_pallettype",
+      "type": "select",
+      "label": "Pallet Type",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": 128700001,
+          "code": "euro",
+          "label": "Euro"
+        },
+        {
+          "value": 128700002,
+          "code": "other",
+          "label": "Other"
+        },
+        {
+          "value": 128700003,
+          "code": "not_applicable",
+          "label": "Not Applicable"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_web_recycledpercentage",
+      "name": "Recycled Percentage",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "web_recycledpercentage",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Recycled Percentage",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zp_web_sellingasfsc",
+      "name": "Selling As FSC",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_sellingasfsc",
+      "type": "boolean",
+      "label": "Selling As FSC",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_shelflifemon",
+      "name": "Shelf Life",
+      "dynamicsType": "Decimal",
+      "kind": "value",
+      "code": "web_shelflifemon",
+      "type": "text",
+      "validation": "decimal",
+      "label": "Shelf Life",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_web_shelflifeunit",
+      "name": "Shelf Life Unit",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "web_shelflifeunit",
+      "type": "select",
+      "label": "Shelf Life Unit",
+      "group": "logistics",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "days",
+          "label": "Days"
+        },
+        {
+          "value": 128700001,
+          "code": "months",
+          "label": "Months"
+        },
+        {
+          "value": 128700002,
+          "code": "years",
+          "label": "Years"
+        }
+      ]
+    },
+    {
+      "source": "zp_product.zp_web_spacertified",
+      "name": "SPA Certified",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_spacertified",
+      "type": "boolean",
+      "label": "SPA Certified",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_storagecondition",
+      "name": "Storage Condition",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_storagecondition",
+      "type": "text",
+      "label": "Storage Condition",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_web_technicallyrecycledinireland",
+      "name": "Technically Recyclable in Ireland",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_technicallyrecycledinireland",
+      "type": "boolean",
+      "label": "Technically Recyclable in Ireland",
+      "group": "sustainability"
+    },
+    {
+      "source": "zp_product.zp_web_temperature",
+      "name": "Temperature",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_temperature",
+      "type": "text",
+      "label": "Temperature",
+      "group": "logistics"
+    },
+    {
+      "source": "zp_product.zp_web_tricertified",
+      "name": "TRI Certified",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_tricertified",
+      "type": "boolean",
+      "label": "TRI Certified",
+      "group": "zeus_compliance"
+    },
+    {
+      "source": "zp_product.zp_web_webcategory",
+      "name": "Web Category",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_webcategory",
+      "type": "boolean",
+      "label": "Web Category",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_web_webopenitem",
+      "name": "Web Open Item",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_webopenitem",
+      "type": "boolean",
+      "label": "Web Open Item",
+      "group": "zeus_classification"
+    },
+    {
+      "source": "zp_product.zp_zeusentity",
+      "name": "Zeus Company",
+      "dynamicsType": "Lookup",
+      "kind": "lookup",
+      "code": "zeusentity",
+      "type": "select",
+      "label": "Zeus Company",
+      "group": "zeus_supplier",
+      "lookup": "rit_entitymaster",
+      "title": "rit_entityname"
+    },
+    {
+      "source": "zp_product.zp_zp_attribute_packagingtype_v2",
+      "name": "Packaging Type",
+      "dynamicsType": "Picklist",
+      "kind": "choice",
+      "code": "zp_attribute_packagingtype_v2",
+      "type": "select",
+      "label": "Packaging Type",
+      "group": "zeus_packaging",
+      "options": [
+        {
+          "value": 128700000,
+          "code": "case",
+          "label": "CASE"
+        },
+        {
+          "value": 128700001,
+          "code": "case_roll",
+          "label": "Case-Roll"
+        },
+        {
+          "value": 128700002,
+          "code": "each",
+          "label": "EACH"
+        },
+        {
+          "value": 128700003,
+          "code": "inner",
+          "label": "INNER"
+        },
+        {
+          "value": 128700004,
+          "code": "kg",
+          "label": "KG"
+        },
+        {
+          "value": 128700005,
+          "code": "pallet",
+          "label": "PALLET"
+        },
+        {
+          "value": 128700006,
+          "code": "pthou",
+          "label": "PTHOU"
+        },
+        {
+          "value": 128700007,
+          "code": "roll",
+          "label": "ROLL"
+        },
+        {
+          "value": 128700008,
+          "code": "others",
+          "label": "OTHERS"
+        }
+      ]
+    },
+    {
+      "source": "zc_agorapim.zc_availableforcustomprint",
+      "name": "Available for Custom print",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_availableforcustomprint",
+      "type": "boolean",
+      "label": "Available for Custom print",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_canonicaloverride",
+      "name": "canonical override",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_canonicaloverride",
+      "type": "boolean",
+      "label": "canonical override",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_categorypath",
+      "name": "category path",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_categorypath",
+      "type": "text",
+      "label": "category path",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_coldfoodliquids",
+      "name": "Cold Food/Liquids",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_coldfoodliquids",
+      "type": "boolean",
+      "label": "Cold Food/Liquids",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_colduse",
+      "name": "Cold Use",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_colduse",
+      "type": "boolean",
+      "label": "Cold Use",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customfieldcf_available_categories",
+      "name": "custom field:cf_available_categories",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customfieldcf_available_categories",
+      "type": "text",
+      "label": "custom field:cf_available_categories",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customfieldcf_delivery_options",
+      "name": "custom field:cf_delivery_options",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customfieldcf_delivery_options",
+      "type": "text",
+      "label": "custom field:cf_delivery_options",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customfieldcf_specification_url",
+      "name": "custom field:cf_specification_url",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customfieldcf_specification_url",
+      "type": "text",
+      "label": "custom field:cf_specification_url",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasconditionsfield",
+      "name": "customisation 1 : extras : conditions : field",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasconditionsfield",
+      "type": "text",
+      "label": "customisation 1 : extras : conditions : field",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasdefault",
+      "name": "customisation 1 : extras : default",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasdefault",
+      "type": "text",
+      "label": "customisation 1 : extras : default",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasmandatory",
+      "name": "customisation 1 : extras : mandatory",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasmandatory",
+      "type": "text",
+      "label": "customisation 1 : extras : mandatory",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasmax",
+      "name": "customisation 1 : extras : max",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasmax",
+      "type": "text",
+      "label": "customisation 1 : extras : max",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasmaxlength",
+      "name": "customisation 1 : extras : max length",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasmaxlength",
+      "type": "text",
+      "label": "customisation 1 : extras : max length",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasmaxnumberoffiles",
+      "name": "customisation 1 : extras : max number of files",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasmaxnumberoffiles",
+      "type": "text",
+      "label": "customisation 1 : extras : max number of files",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasmin",
+      "name": "customisation 1 : extras : min",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasmin",
+      "type": "text",
+      "label": "customisation 1 : extras : min",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasonceperaddtobasket",
+      "name": "customisation 1 : extras : once per add to basket",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasonceperaddtobasket",
+      "type": "text",
+      "label": "customisation 1 : extras : once per add to basket",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extraspattern",
+      "name": "customisation 1 : extras : pattern",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extraspattern",
+      "type": "text",
+      "label": "customisation 1 : extras : pattern",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasstep",
+      "name": "customisation 1 : extras : step",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasstep",
+      "type": "text",
+      "label": "customisation 1 : extras : step",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1extrasvisibility",
+      "name": "customisation 1 : extras : visibility",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1extrasvisibility",
+      "type": "text",
+      "label": "customisation 1 : extras : visibility",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1label",
+      "name": "customisation 1 : label",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1label",
+      "type": "text",
+      "label": "customisation 1 : label",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1listtype",
+      "name": "customisation 1 : list type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1listtype",
+      "type": "text",
+      "label": "customisation 1 : list type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1modifiertype",
+      "name": "customisation 1 : modifier type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1modifiertype",
+      "type": "text",
+      "label": "customisation 1 : modifier type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1placeholder",
+      "name": "customisation 1 : placeholder",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1placeholder",
+      "type": "text",
+      "label": "customisation 1 : placeholder",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1type",
+      "name": "customisation 1 : type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1type",
+      "type": "text",
+      "label": "customisation 1 : type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1value",
+      "name": "customisation 1 : value",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1value",
+      "type": "text",
+      "label": "customisation 1 : value",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1values1name",
+      "name": "customisation 1 : values 1 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1values1name",
+      "type": "text",
+      "label": "customisation 1 : values 1 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1values2name",
+      "name": "customisation 1 : values 2 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1values2name",
+      "type": "text",
+      "label": "customisation 1 : values 2 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1values3name",
+      "name": "customisation 1 : values 3 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_customisation1values3name",
+      "type": "text",
+      "label": "customisation 1 : values 3 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_defaultvariant",
+      "name": "default variant",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_defaultvariant",
+      "type": "text",
+      "label": "default variant",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_freezersafe",
+      "name": "Freezer Safe",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_freezersafe",
+      "type": "boolean",
+      "label": "Freezer Safe",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_hasserialnumber",
+      "name": "has serial number",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_hasserialnumber",
+      "type": "boolean",
+      "label": "has serial number",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_hideincategories",
+      "name": "hide in categories",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_hideincategories",
+      "type": "boolean",
+      "label": "hide in categories",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_holdliquids",
+      "name": "Hold Liquids",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_holdliquids",
+      "type": "boolean",
+      "label": "Hold Liquids",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_hotfoodfriendly",
+      "name": "Hot Food Friendly",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_hotfoodfriendly",
+      "type": "boolean",
+      "label": "Hot Food Friendly",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_image1",
+      "name": "image 1",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_image1",
+      "type": "text",
+      "label": "image 1",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_image2",
+      "name": "image 2",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_image2",
+      "type": "text",
+      "label": "image 2",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_image3",
+      "name": "image 3",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_image3",
+      "type": "text",
+      "label": "image 3",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_image4",
+      "name": "image 4",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_image4",
+      "type": "text",
+      "label": "image 4",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_image5",
+      "name": "image 5",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_image5",
+      "type": "text",
+      "label": "image 5",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_image6",
+      "name": "image 6",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_image6",
+      "type": "text",
+      "label": "image 6",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_limitoneperorder",
+      "name": "limit one per order",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_limitoneperorder",
+      "type": "boolean",
+      "label": "limit one per order",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_metadescription",
+      "name": "meta description",
+      "dynamicsType": "Memo",
+      "kind": "standard",
+      "code": "meta_description"
+    },
+    {
+      "source": "zc_agorapim.zc_metatitle",
+      "name": "meta title",
+      "dynamicsType": "String",
+      "kind": "standard",
+      "code": "meta_title"
+    },
+    {
+      "source": "zc_agorapim.zc_name",
+      "name": "Name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_name",
+      "type": "text",
+      "label": "Name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_onsale",
+      "name": "on sale",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_onsale",
+      "type": "boolean",
+      "label": "on sale",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_preorderunavailable",
+      "name": "preorder unavailable",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_preorderunavailable",
+      "type": "boolean",
+      "label": "preorder unavailable",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_publishdate",
+      "name": "publish date",
+      "dynamicsType": "DateTime",
+      "kind": "value",
+      "code": "web_publishdate",
+      "type": "date",
+      "label": "publish date",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_slug",
+      "name": "slug",
+      "dynamicsType": "String",
+      "kind": "standard",
+      "code": "url_key"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent1content",
+      "name": "tabbed content 1 : content",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent1content",
+      "type": "textarea",
+      "wysiwyg": true,
+      "label": "tabbed content 1 : content",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent1name",
+      "name": "tabbed content 1 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent1name",
+      "type": "text",
+      "label": "tabbed content 1 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent1type",
+      "name": "tabbed content 1 : type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent1type",
+      "type": "text",
+      "label": "tabbed content 1 : type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent2content",
+      "name": "tabbed content 2 : content",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent2content",
+      "type": "textarea",
+      "wysiwyg": true,
+      "label": "tabbed content 2 : content",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent2name",
+      "name": "tabbed content 2 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent2name",
+      "type": "text",
+      "label": "tabbed content 2 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent2type",
+      "name": "tabbed content 2 : type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent2type",
+      "type": "text",
+      "label": "tabbed content 2 : type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent3content",
+      "name": "tabbed content 3 : content",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent3content",
+      "type": "textarea",
+      "wysiwyg": true,
+      "label": "tabbed content 3 : content",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent3name",
+      "name": "tabbed content 3 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent3name",
+      "type": "text",
+      "label": "tabbed content 3 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent3type",
+      "name": "tabbed content 3 : type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent3type",
+      "type": "text",
+      "label": "tabbed content 3 : type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent4content",
+      "name": "tabbed content 4 : content",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent4content",
+      "type": "textarea",
+      "wysiwyg": true,
+      "label": "tabbed content 4 : content",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent4name",
+      "name": "tabbed content 4 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent4name",
+      "type": "text",
+      "label": "tabbed content 4 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent4type",
+      "name": "tabbed content 4 : type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent4type",
+      "type": "text",
+      "label": "tabbed content 4 : type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent5content",
+      "name": "tabbed content 5 : content",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent5content",
+      "type": "textarea",
+      "wysiwyg": true,
+      "label": "tabbed content 5 : content",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent5name",
+      "name": "tabbed content 5 : name",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent5name",
+      "type": "text",
+      "label": "tabbed content 5 : name",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tabbedcontent5type",
+      "name": "tabbed content 5 : type",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tabbedcontent5type",
+      "type": "text",
+      "label": "tabbed content 5 : type",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag1",
+      "name": "tag 1",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag1",
+      "type": "text",
+      "label": "tag 1",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag2",
+      "name": "tag 2",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag2",
+      "type": "text",
+      "label": "tag 2",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag3",
+      "name": "tag 3",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag3",
+      "type": "text",
+      "label": "tag 3",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag4",
+      "name": "tag 4",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag4",
+      "type": "text",
+      "label": "tag 4",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag5",
+      "name": "tag 5",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag5",
+      "type": "text",
+      "label": "tag 5",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag6",
+      "name": "tag 6",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag6",
+      "type": "text",
+      "label": "tag 6",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_tag7",
+      "name": "tag 7",
+      "dynamicsType": "String",
+      "kind": "value",
+      "code": "web_tag7",
+      "type": "text",
+      "label": "tag 7",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_usecanonicalurl",
+      "name": "use canonical url",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_usecanonicalurl",
+      "type": "boolean",
+      "label": "use canonical url",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zc_agorapim.zc_visible",
+      "name": "visible",
+      "dynamicsType": "Boolean",
+      "kind": "value",
+      "code": "web_visible",
+      "type": "boolean",
+      "label": "visible",
+      "group": "zeus_web"
+    },
+    {
+      "source": "zp_zeusproductmaterialbreakdown (child rows)",
+      "name": "Material breakdown, one line per material",
+      "dynamicsType": "Table",
+      "kind": "breakdown",
+      "code": "materialbreakdown_detail",
+      "type": "textarea",
+      "label": "Material breakdown (detail)",
+      "group": "sustainability"
+    }
+  ],
+  "dropped": [
+    {
+      "source": "zp_product.createdby",
+      "name": "Created By",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.createdon",
+      "name": "Created On",
+      "dynamicsType": "DateTime",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.createdonbehalfby",
+      "name": "Created By (Delegate)",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.importsequencenumber",
+      "name": "Import Sequence Number",
+      "dynamicsType": "Integer",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.modifiedby",
+      "name": "Modified By",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.modifiedon",
+      "name": "Modified On",
+      "dynamicsType": "DateTime",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.modifiedonbehalfby",
+      "name": "Modified By (Delegate)",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.overriddencreatedon",
+      "name": "Record Created On",
+      "dynamicsType": "DateTime",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.ownerid",
+      "name": "Owner",
+      "dynamicsType": "Owner",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.owningbusinessunit",
+      "name": "Owning Business Unit",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.owningteam",
+      "name": "Owning Team",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.owninguser",
+      "name": "Owning User",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.processid",
+      "name": "Process Id",
+      "dynamicsType": "Uniqueidentifier",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.stageid",
+      "name": "(Deprecated) Stage Id",
+      "dynamicsType": "Uniqueidentifier",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.statecode",
+      "name": "Status",
+      "dynamicsType": "State",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.statuscode",
+      "name": "Status Reason",
+      "dynamicsType": "Status",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.timezoneruleversionnumber",
+      "name": "Time Zone Rule Version Number",
+      "dynamicsType": "Integer",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.traversedpath",
+      "name": "(Deprecated) Traversed Path",
+      "dynamicsType": "String",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.utcconversiontimezonecode",
+      "name": "UTC Conversion Time Zone Code",
+      "dynamicsType": "Integer",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.versionnumber",
+      "name": "Version Number",
+      "dynamicsType": "BigInt",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.zc_erpbaseumshortdescription",
+      "name": "(Deprecated)ERP Base UM short description",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zc_sectionheaderdummy",
+      "name": "SectionHeaderDummy",
+      "dynamicsType": "String",
+      "reason": "Screen layout helper, holds no data"
+    },
+    {
+      "source": "zp_product.zp_attribute_material",
+      "name": "(Deprecated)Material",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_material1",
+      "name": "(Deprecated)Material 1",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_material2",
+      "name": "(Deprecated)Material 2",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_materialb",
+      "name": "(Deprecated)Material B",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_materialb_1",
+      "name": "(Deprecated)Material B_1",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_materialb_2",
+      "name": "(Deprecated)Material B_2",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_materialb_3",
+      "name": "(Deprecated)Material B_3",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_materrial3",
+      "name": "(Deprecated)Materrial 3",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_packagingtype",
+      "name": "(Deprecated)Packaging Type",
+      "dynamicsType": "Lookup",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_attribute_sellprice",
+      "name": "Sell Price",
+      "dynamicsType": "Decimal",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_averagecost",
+      "name": "Average Cost",
+      "dynamicsType": "Double",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_currencycode",
+      "name": "Currency Code",
+      "dynamicsType": "Lookup",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_currencycostconversion",
+      "name": "Currency Cost Conversion",
+      "dynamicsType": "Double",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_invoiceprice",
+      "name": "Invoice price",
+      "dynamicsType": "Decimal",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_lastcost",
+      "name": "Last Cost",
+      "dynamicsType": "Double",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_modeoftransport",
+      "name": "(Deprecated)Mode of Transport",
+      "dynamicsType": "Lookup",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_pricepercase",
+      "name": "Price Per Case",
+      "dynamicsType": "Double",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zp_product.zp_prodid",
+      "name": "(Deprecated)ProdID",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_productid",
+      "name": "Product",
+      "dynamicsType": "Uniqueidentifier",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zp_product.zp_suppliername",
+      "name": "(Deprecated)Supplier Name",
+      "dynamicsType": "String",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_vaterate",
+      "name": "(Deprecated)Vate Rate",
+      "dynamicsType": "Double",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_web_abys",
+      "name": "(Deprecated) AbyS",
+      "dynamicsType": "Boolean",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_web_productclaims",
+      "name": "(Deprecated) Product Claims i.e. Latex Free?",
+      "dynamicsType": "Boolean",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zp_product.zp_web_recycled30",
+      "name": "(Deprecated)Recycled30",
+      "dynamicsType": "Boolean",
+      "reason": "Marked (Deprecated) in Dynamics"
+    },
+    {
+      "source": "zc_agorapim.createdby",
+      "name": "Created By",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.createdon",
+      "name": "Created On",
+      "dynamicsType": "DateTime",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.createdonbehalfby",
+      "name": "Created By (Delegate)",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.importsequencenumber",
+      "name": "Import Sequence Number",
+      "dynamicsType": "Integer",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.modifiedby",
+      "name": "Modified By",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.modifiedon",
+      "name": "Modified On",
+      "dynamicsType": "DateTime",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.modifiedonbehalfby",
+      "name": "Modified By (Delegate)",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.overriddencreatedon",
+      "name": "Record Created On",
+      "dynamicsType": "DateTime",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.ownerid",
+      "name": "Owner",
+      "dynamicsType": "Owner",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.owningbusinessunit",
+      "name": "Owning Business Unit",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.owningteam",
+      "name": "Owning Team",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.owninguser",
+      "name": "Owning User",
+      "dynamicsType": "Lookup",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.statecode",
+      "name": "Status",
+      "dynamicsType": "State",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.statuscode",
+      "name": "Status Reason",
+      "dynamicsType": "Status",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.timezoneruleversionnumber",
+      "name": "Time Zone Rule Version Number",
+      "dynamicsType": "Integer",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.utcconversiontimezonecode",
+      "name": "UTC Conversion Time Zone Code",
+      "dynamicsType": "Integer",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.versionnumber",
+      "name": "Version Number",
+      "dynamicsType": "BigInt",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.zc_agorapimid",
+      "name": "Agora PIM",
+      "dynamicsType": "Uniqueidentifier",
+      "reason": "Dynamics system field"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1pricemodifier",
+      "name": "customisation 1 : price modifier",
+      "dynamicsType": "String",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1values1pricemodifier",
+      "name": "customisation 1 : values 1 : price modifier",
+      "dynamicsType": "String",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1values2pricemodifier",
+      "name": "customisation 1 : values 2 : price modifier",
+      "dynamicsType": "String",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zc_agorapim.zc_customisation1values3pricemodifier",
+      "name": "customisation 1 : values 3 : price modifier",
+      "dynamicsType": "String",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zc_agorapim.zc_product",
+      "name": "Product",
+      "dynamicsType": "Lookup",
+      "reason": "Join key between Agora PIM and Zeus Product"
+    },
+    {
+      "source": "zc_agorapim.zc_saleprice",
+      "name": "sale price",
+      "dynamicsType": "Decimal",
+      "reason": "Pricing is out of scope for the PIM (ERP / pricing module)"
+    },
+    {
+      "source": "zc_agorapim.zc_zeusproduct",
+      "name": "Zeus Product",
+      "dynamicsType": "Lookup",
+      "reason": "Join key between Agora PIM and Zeus Product"
+    }
+  ]
+}

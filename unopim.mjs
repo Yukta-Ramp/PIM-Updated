@@ -1,13 +1,18 @@
-// UnoPim admin API client, shared by the prototype server and the Dynamics migration.
-import { readFileSync } from 'node:fs';
+// Standalone-first PIM client: uses local JSON store (local-pim.mjs) when UNOPIM_URL is not configured.
+import { existsSync, readFileSync } from 'node:fs';
+import { localUno } from './local-pim.mjs';
 
-export const env = Object.fromEntries(
-  readFileSync(new URL('./.env', import.meta.url), 'utf8')
-    .split(/\r?\n/)
-    .filter((l) => l.includes('='))
-    .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]),
-);
-export const BASE = env.UNOPIM_URL;
+const ENV_FILE = new URL('./.env', import.meta.url);
+export const env = existsSync(ENV_FILE)
+  ? Object.fromEntries(
+      readFileSync(ENV_FILE, 'utf8')
+        .split(/\r?\n/)
+        .filter((l) => l.includes('=') && !l.trim().startsWith('#'))
+        .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
+    )
+  : {};
+export const BASE = env.UNOPIM_URL || '';
+export const IS_LOCAL = !BASE;
 
 let token = null;
 let tokenUntil = 0;
@@ -29,6 +34,7 @@ async function auth() {
 }
 
 export async function uno(path, init = {}, tries = 6) {
+  if (IS_LOCAL) return localUno(path, init);
   const r = await fetch(`${BASE}/api/v1/rest/${path}`, {
     ...init,
     headers: { Accept: 'application/json', ...(typeof init.body === 'string' && { 'Content-Type': 'application/json' }), Authorization: `Bearer ${await auth()}` },

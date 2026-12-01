@@ -2,7 +2,8 @@
 // exposes a small /api surface to the Clane DS page. Node 20+, no dependencies.
 import http from 'node:http';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { BASE, all, env, uno } from './unopim.mjs';
+import { BASE, IS_LOCAL, all, env, uno } from './unopim.mjs';
+import { localThumbSvg } from './local-pim.mjs';
 import { LLM, ask as llm } from './llm.mjs';
 import { FAMILY as ZEUS, applyRules } from './web/zeus.js';
 import { categoriesApi, categoryUsage, job, optionUsage, optionsApi, slugCode, startJob, swapOption, valuePaths } from './master.mjs';
@@ -587,6 +588,12 @@ http
   .createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
     if (url.pathname.startsWith('/storage/')) {
+      if (IS_LOCAL) {
+        const sku = url.pathname.split('/').pop()?.replace(/\.[^.]+$/, '') || 'ITEM';
+        const svg = localThumbSvg(sku);
+        res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=3600' });
+        return res.end(svg);
+      }
       const r = await fetch(`${BASE}${url.pathname}`);
       res.writeHead(r.status, { 'Content-Type': r.headers.get('content-type') ?? 'application/octet-stream', 'Cache-Control': 'max-age=3600' });
       return res.end(Buffer.from(await r.arrayBuffer()));

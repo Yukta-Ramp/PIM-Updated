@@ -83,7 +83,8 @@ const csvCell = (v) => {
 export const toCsv = (header, rows) => '\ufeff' + [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 
 // shortcut: exceljs is borrowed from clane-client's node_modules (the prototype installs nothing); a real build adds it.
-const exceljs = () => createRequire('C:/git/clane.ai/clane-client/package.json')('exceljs');
+const require = createRequire(import.meta.url);
+const exceljs = () => require('exceljs');
 export async function toXlsx(header, rows, sheet = 'Products') {
   const ExcelJS = exceljs();
   const wb = new ExcelJS.Workbook();
